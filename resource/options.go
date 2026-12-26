@@ -128,8 +128,13 @@ type waitOptions struct {
 	timeoutSet        bool
 	strategySet       bool
 }
+
+// WaitOption overrides an operation's wait defaults. Options apply in order.
 type WaitOption func(*waitOptions) error
 
+// WithTimeout sets the SDK wait timeout to a positive duration. Zero and
+// negative durations are invalid. Omit the timeout to keep the operation's
+// default or use [WithUnlimitedWait] to remove the SDK timeout.
 func WithTimeout(timeout time.Duration) WaitOption {
 	return func(o *waitOptions) error {
 		if timeout <= 0 {

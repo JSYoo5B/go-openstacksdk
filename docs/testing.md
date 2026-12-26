@@ -63,3 +63,7 @@ go test -run '^$' -bench '^BenchmarkBodyRecordPage$' -benchmem ./resource
 ```
 
 The benchmark measures pairing typed results with owned JSON fields for 1, 100 and 1,000 rows, including nullable extension fields and a large integer. Each operation handles one page. It excludes transport and native model extraction.
+
+## Maintainer workflows
+
+The [Go documentation maintenance manual](go-doc-maintenance.md) covers exported API comments, generated documentation, pinned references, and review commands. The [performance notes](performance-notes.md) record measured validation bottlenecks and reproduction recipes. The [refactoring candidate registry](refactoring-candidates.md) tracks proposed maintenance work and the checks required before implementation.

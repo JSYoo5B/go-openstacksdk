@@ -10,7 +10,7 @@ Selected stateful resources provide `WaitForState(ctx, ref, target, options...)`
 
 `Volumes.MetadataIn(ctx, ref)` and `Snapshots.MetadataIn(ctx, ref)` resolve an ID or name once and expose the same Get, Merge, Replace, and DeleteKeys operations. Use Merge for a POST merge and Replace for a PUT full replacement. Nil/empty maps still send an explicit metadata object. Nil DeleteKeys deletes all keys, an empty slice makes no requests, and other slices delete in input order and return results before failure. Results contain actual metadata, raw bodies, headers, and success codes without a Resource cache. [Shared metadata](../metadata/README.md), [Volumes](volumes/README.md), and [Snapshots](snapshots/README.md) describe Python mappings, ETags, options, and partial success. Backup metadata child routes are outside this contract.
 
-Package docs describe the service and its resources (`go doc ./blockstorage/v3/...`). [Wait policies](../../docs/service-waits.md), [identity finding](../../docs/finding-identities.md), [shared metadata](../metadata/README.md), [project quotas](quotasets/README.md), [limits](limits/README.md) and [noauth clients](../noauth/README.md) cover shared behavior.
+See `go doc ./blockstorage/v3` for the service and `go doc ./blockstorage/v3/volumes` for volumes. [Wait policies](../../docs/service-waits.md), [identity finding](../../docs/finding-identities.md), [shared metadata](../metadata/README.md), [project quotas](quotasets/README.md), [limits](limits/README.md) and [noauth clients](../noauth/README.md) cover shared behavior.
 
 ## Go usage
 

@@ -6,7 +6,7 @@ Use Gophercloud v2.15.0's keymanager/v1 API through one authenticated service ob
 
 Service access: `conn.KeyManagerV1(ctx)` (openstacksdk: `conn.key_manager`).
 
-Package docs describe the service and each resource (`go doc ./keymanager/v1/...`), including the SDK-owned Fetch, CreateRecord, Remove, ListRecords, payload and identity calls, secret stores, quotas and waits.
+See `go doc ./keymanager/v1` for the service and `go doc ./keymanager/v1/secrets` for secrets. The package documentation covers the SDK-owned Fetch, CreateRecord, Remove, ListRecords, payload and identity calls, secret stores, quotas and waits.
 
 ## Go usage
 

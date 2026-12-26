@@ -6,7 +6,7 @@ Use Gophercloud v2.15.0's identity/v3 API through one authenticated service obje
 
 Service access: `conn.IdentityV3(ctx)` (openstacksdk: `conn.identity`).
 
-Package docs describe the service and its resources (`go doc ./identity/v3/...`). SDK-owned [`EndpointGroups`](endpointgroups/README.md), [`IdentityProviders`](identityproviders/README.md), [`FederationProtocols`](federationprotocols/README.md) and [`ServiceProviders`](serviceproviders/README.md) cover OS-EP-FILTER and OS-FEDERATION. [Identity finding](../../docs/finding-identities.md) explains name and ID resolution.
+See `go doc ./identity/v3` for the service and `go doc ./identity/v3/users` for users. SDK-owned [`EndpointGroups`](endpointgroups/README.md), [`IdentityProviders`](identityproviders/README.md), [`FederationProtocols`](federationprotocols/README.md) and [`ServiceProviders`](serviceproviders/README.md) cover OS-EP-FILTER and OS-FEDERATION. [Identity finding](../../docs/finding-identities.md) explains name and ID resolution.
 
 ## Go usage
 

@@ -6,7 +6,7 @@ clustering/v1 is implemented by this SDK because pinned Gophercloud does not pro
 
 Service access: `conn.ClusteringV1(ctx)` (openstacksdk: `conn.clustering`). Responses keep original fields, HTTP headers and status codes.
 
-Package docs describe the service and each resource (`go doc ./clustering/v1/...`). [Identity lookup](finding/README.md), [list controls](listing/README.md), [waits](waiting/README.md), [tracking](tracking/README.md) and [update scopes](scoping/README.md) cover behavior shared by several resources.
+See `go doc ./clustering/v1` for the service and `go doc ./clustering/v1/clusters` for clusters. [Identity lookup](finding/README.md), [list controls](listing/README.md), [waits](waiting/README.md), [tracking](tracking/README.md) and [update scopes](scoping/README.md) cover behavior shared by several resources.
 
 ## Go usage
 

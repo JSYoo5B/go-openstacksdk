@@ -59,7 +59,7 @@ func TestKeyManagerSDKOwnedRegistryAndActualCapabilities(t *testing.T) {
 		}
 	}
 	docs := read("keymanager/v1/README.md")
-	for _, part := range []string{"GetGlobalDefault", "GetPreferred", "secretstores/api.go", "quotas/api.go", "secretconsumers/api.go", "secretacls/api.go", "PUT Set/Update", "absent attributes cause no HTTP", "no consumer ID/Resources/Find/Wait", "no Resources/CRUD/Find/Wait", "authenticated-project effective quota", "service.Secrets.Resources.List(ctx)", "go doc ./keymanager/v1/..."} {
+	for _, part := range []string{"GetGlobalDefault", "GetPreferred", "secretstores/api.go", "quotas/api.go", "secretconsumers/api.go", "secretacls/api.go", "PUT Set/Update", "absent attributes cause no HTTP", "no consumer ID/Resources/Find/Wait", "no Resources/CRUD/Find/Wait", "authenticated-project effective quota", "service.Secrets.Resources.List(ctx)", "`go doc ./keymanager/v1`", "`go doc ./keymanager/v1/secrets`"} {
 		if !strings.Contains(docs, part) {
 			t.Fatalf("missing documented actual capability %q: %s", part, docs)
 		}

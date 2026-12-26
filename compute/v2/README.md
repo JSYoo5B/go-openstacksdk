@@ -8,7 +8,7 @@ Service access: `conn.ComputeV2(ctx)` (openstacksdk: `conn.compute`).
 
 Selected stateful resources provide `WaitForState(ctx, ref, target, options...)` and `WaitForDelete(ctx, ref, options...)`. State waits use the service's exact ERROR/error failure defaults and no SDK timeout; deletion observation defaults to 120 seconds, with a 2-second interval. Compute Server `WaitForServer` defaults to ACTIVE and 120 seconds; Cinder Volume/Snapshot `WaitForAvailable` defaults to available. Caller `resource.With...` options apply last. Common `WaitFor/WaitForDeletion` retain their 5-minute default; native `WaitForStatus` has a separate contract. See [wait policies](../../docs/service-waits.md).
 
-Package docs describe the service and its resources (`go doc ./compute/v2/...`). [Wait policies](../../docs/service-waits.md), [identity finding](../../docs/finding-identities.md), [project quotas](quotasets/README.md), [limits](limits/README.md), [server tags](tags/README.md) and [instance actions](instanceactions/README.md) cover shared behavior.
+See `go doc ./compute/v2` for the service and `go doc ./compute/v2/servers` for servers. [Wait policies](../../docs/service-waits.md), [identity finding](../../docs/finding-identities.md), [project quotas](quotasets/README.md), [limits](limits/README.md), [server tags](tags/README.md) and [instance actions](instanceactions/README.md) cover shared behavior.
 
 ## Go usage
 
