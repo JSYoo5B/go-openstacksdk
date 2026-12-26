@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/url"
 	"reflect"
@@ -477,6 +478,8 @@ func TestOctaviaL7CancellationPreservesCauseAndSkipsHTTP(t *testing.T) {
 	var calls atomic.Int32
 	cloud.Mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
+		// Reading to EOF enables net/http's client-disconnect detection.
+		_, _ = io.Copy(io.Discard, r.Body)
 		select {
 		case <-r.Context().Done():
 		case <-time.After(2 * time.Second):

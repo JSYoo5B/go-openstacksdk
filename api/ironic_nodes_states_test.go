@@ -3,6 +3,7 @@ package api_test
 import (
 	"context"
 	"errors"
+	"io"
 	"net/http"
 	"reflect"
 	"sync/atomic"
@@ -308,6 +309,8 @@ func TestIronicNodeStateCallsHonorPreCanceledContextAndDeadlineCause(t *testing.
 	var calls atomic.Int32
 	cloud.Mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		calls.Add(1)
+		// Reading to EOF enables net/http's client-disconnect detection.
+		_, _ = io.Copy(io.Discard, r.Body)
 		select {
 		case <-r.Context().Done():
 		case <-time.After(2 * time.Second):
