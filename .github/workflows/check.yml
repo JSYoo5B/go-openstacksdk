@@ -2,6 +2,12 @@ name: SDK checks
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
+# Supersede stale PR revisions without cancelling push, tag or manual runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -13,6 +19,7 @@ env:
 jobs:
   plan:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     outputs:
       matrix: ${{ steps.packages.outputs.matrix }}
     steps:
@@ -20,15 +27,41 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - &reference-go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        id: go
         with:
           go-version: '1.27.2'
           cache: false
-      - run: python3 .github/scripts/test_ci_matrix.py
+      - name: Prepare Go modules
+        id: modules
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: &modules
+          path: ~/go/pkg/mod
+          key: sdk-modules-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('go.mod', 'go.sum') }}
+      - if: steps.modules.outputs.cache-hit != 'true'
+        run: go mod download
       - id: packages
         run: |
           matrix=$(python3 .github/scripts/ci_matrix.py)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+      # Share the race dependencies of the root SDK, never a product's test results.
+      - name: Check for the shared race build
+        id: race
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/go-build
+          key: &race-key sdk-race-${{ runner.os }}-${{ runner.arch }}-${{ steps.go.outputs.go-version }}-${{ hashFiles('go.mod', 'go.sum') }}
+          lookup-only: true
+      - name: Compile shared race dependencies
+        if: steps.race.outputs.cache-hit != 'true'
+        run: go build -race .
+      - name: Save the shared race build
+        if: steps.race.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: &race
+          path: ~/.cache/go-build
+          key: *race-key
       - &clean
         name: Check for changed or untracked files
         run: |
@@ -45,10 +78,14 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - *checkout
-      - &reference-go
-        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version: '1.27.2'
+      - *reference-go
+      - &restore-modules
+        name: Restore Go modules
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *modules
+      - name: Restore the shared race build
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with: *race
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         if: matrix.product == 'internal'
         with:
@@ -90,6 +127,7 @@ jobs:
     steps:
       - *checkout
       - *reference-go
+      - *restore-modules
       - *python
       - run: make check-common
       - name: Compile the live read test without contacting a cloud
@@ -97,3 +135,44 @@ jobs:
       - name: Verify pinned sources and regenerate inventories and bindings
         run: sh internal/cmd/sdkgen/generate.sh --verify
       - *clean
+
+  tooling:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - *checkout
+      - *reference-go
+      - *python
+      - name: Test CI scripts
+        run: python3 -B -m unittest discover -s .github/scripts -p 'test_*.py' -v
+      - name: Lint GitHub Actions workflows
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+      - *clean
+
+  result:
+    name: SDK verification
+    needs: [plan, product, check, reference, tooling]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - *checkout
+      - name: Summarize product timings
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" |
+            python3 .github/scripts/ci_summary.py >> "$GITHUB_STEP_SUMMARY"
+      - *clean
+      - name: Require all checks to succeed
+        if: always()
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          test "$RESULTS" = "success success success success success"

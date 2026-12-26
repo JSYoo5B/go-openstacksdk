@@ -38,6 +38,10 @@ The SDK checks workflow builds all packages, compiles the external client and ru
 
 Separate Go 1.27.2 runners split vet and race testing by product. CI discovers the vet packages with `go list ./...` and the race packages with `go list -race ./...`. In each list, the root package and packages under `common`, `examples`, `utils`, `request`, `resource` and `projectcleanup` run together. CI automatically groups all other packages by top-level directory. Locally, `make check` still runs the shared checks, vet and race tests across the whole module.
 
+The plan job prepares the Go module cache and, on a build cache miss, compiles the root SDK with `go build -race .`. Product runners restore these caches without uploading their own test results. The two independent build jobs keep their per-toolchain caches. The tooling job tests the CI scripts and runs actionlint.
+
+Each new pull request revision cancels the previous run for that pull request. Pushes, tags and manual runs remain independent. The **SDK verification** check requires all five groups of jobs to succeed. Its optional timing table lists product runners by elapsed time, including setup and cleanup. The checks still determine the result when timing data is unavailable.
+
 To reproduce the source-backed step in a clean checkout with Python 3.14 as `python3` and Go 1.27.2 on the path, run the following commands. The script fetches or uses the pinned checkout, prepares compiled metadata, runs generator tests with both inputs, then rewrites the Python inventory and SDK bindings. The final checks detect differences from the checkout.
 
 ```sh
