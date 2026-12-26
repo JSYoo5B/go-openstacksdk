@@ -21694,7 +21694,7 @@
           ]
         },
         {
-          "behavior": "Optional active waiting uses concrete SDK-owned policy: nil Wait disables, selected nil timeout/interval use five minutes/two seconds, zero timeout removes the SDK deadline, nil failures select killed/deleted and nonnil empty failures disable them. The parent context bounds all phases; only an actual successful wait populates Ready and prior accepted phase proof remains on failure.",
+          "behavior": "WithCreateImportWait enables the optional active wait. It defaults to five minutes, two-second polls and killed/deleted failures. resource.WithUnlimitedWait removes the SDK deadline. A nonpositive timeout or interval fails preflight. WithFailureStates() disables failure matching. The parent context bounds all phases. Only a successful wait populates Ready and earlier accepted phase evidence survives failure.",
           "tests": [
             "image/create_import_options_test.go:TestCreateImportWaitOptionsHaveConcretePreflightPolicy",
             "image/create_import_contracts_test.go:TestCreateAndImportExplicitWaitAndFailureRetention",
@@ -33447,7 +33447,7 @@
       "differences": [
         "Go requires literal container/object and observes bodyless HEAD200/204/404; clean physical404 alone completes deletion. Python generic Resource fetch uses GET and can succeed on falsy resource, deleted status or caught NotFoundException; ordinary Swift Object declares no status. Neither waiter submits DELETE.",
         "Go returns bounded last physically-started poll attempts and independently owned raw acknowledgement/error proof plus logical Polls/Complete/Deleted, while Python returns the mutable Resource. Status remains nil for delete and status/failure selectors do not determine completion.",
-        "Go keeps interval2s/deleteSDK120s with positive duration helpers, pointer0 or UnlimitedWait and caller context deadlines/cancellation; Python iterate_timeout uses wall-clock/numeric coercion, accepts None and rewrites zero interval. Existing Collection.WaitDeleted five-minute/default generic policy stays separate.",
+        "Go polls every two seconds with a 120-second deletion timeout. resource.WithUnlimitedWait removes the SDK deadline. Explicit durations must be positive and the caller context still bounds the wait. Python accepts None and normalizes a zero interval. Collection.WaitDeleted has a separate five-minute default.",
         "Go snapshots typed maps/pointers/slices and callbacks, guards fixed original source/body/status codes, preserves live auth and excludes Range/If-* plus existing X-Newest reservations. Python Resource.fetch does not forward prepared request headers to session.get. Go synchronous progress0 callbacks can return errors.",
         "Results are immutable owned snapshots rather than Python's mutable Resource with adapter, session, cache and dirty state (SDK-R1/C1/S1); see Deliberate runtime differences in docs/sdk-support-ledger.md.",
         "Completion is a clean HEAD 404. An Object has no deleted status, so Python's deleted-status completion and generic progress callbacks have no equivalent, and Go keeps evidence of the last poll only.",
@@ -33562,7 +33562,7 @@
       "differences": [
         "Swift Object has no default status/progress descriptor. Python default getattr(status) raises AttributeError before fetch; Go default/unsupported selector returns ErrUnsupported before HTTP. Go accepts library-owned known string attributes or explicit response header, performs fresh HEAD even for captured name/container and does not implement the Python cached initial-match shortcut.",
         "Go compares one strict relevant single-value UTF8/control-safe header or literal string using EqualFold, preserving absence/empty/case. Missing selected response header retains real HEAD proof with unsupported error; target match precedes failures. Python uses arbitrary getattr and str.lower over mutable Resource descriptor values fetched by GET.",
-        "Go retains source interval2s/statusSDKunlimited and nilFailureStates ERROR; explicit empty disables failures. Typed positive time helpers, pointer0/unlimited context policy and synchronous func(int)error callback differ from Python numeric/wall-clock/None interval and no modeled callback return error.",
+        "Go polls every two seconds without a default status deadline. ERROR is the default failure state and WithFailureStates() disables matching. Explicit durations must be positive. resource.WithUnlimitedWait clears a prior timeout. The caller context and synchronous callback can stop polling. Python uses wall-clock timing and does not model a callback error.",
         "Go returns nullable Status/Complete and bounded last physically-started phase instead of mutable Resource, preserving accepted/rejected raw evidence and joined processing/source/context causes. Failed current phase or callback commits no new status; later pause timeout can retain last clean value. Full opts/selectors/headers own snapshots, last helper selection wins and fixed original source/live auth stay guarded. A later logical exchange stopped before any physical request retains the prior actual Last and clean Status while Polls still counts that logical exchange.",
         "Results are immutable owned snapshots rather than Python's mutable Resource with adapter, session, cache and dirty state (SDK-R1/C1/S1); see Deliberate runtime differences in docs/sdk-support-ledger.md.",
         "An Object has no status attribute: Python's default raises AttributeError before any request and Go returns ErrUnsupported before HTTP. With an explicit selector Go compares HEAD metadata or headers using EqualFold where Python lowercases, which agree for ASCII values, and failures are typed Go errors rather than Python exception classes.",
@@ -35307,7 +35307,7 @@
           ]
         },
         {
-          "behavior": "Waiting begins after the Nova response is decoded and verified. Nil or zero timeout is unlimited; positive timeout is wait-only and caller context bounds all phases. Each poll requires matching canonical Cinder id and known status, checks case-insensitive in-use before exact failures and does not infer error-prefix states. Nonnil empty failure states disable failure matching. Negative timeout fails before lookup or mutation even when waiting is disabled. A positive wait deadline cancels polling HTTP and timer waits through context; this deliberately differs from Python zero/negative and between-fetch timer semantics.",
+          "behavior": "Waiting begins after the Nova response is decoded and verified. The wait defaults to unlimited; positive timeout is wait-only and caller context bounds all phases. Each poll requires matching canonical Cinder id and known status, checks case-insensitive in-use before exact failures and does not infer error-prefix states. Nonnil empty failure states disable failure matching. A nonpositive timeout or interval fails before lookup or mutation even when waiting is disabled. A positive wait deadline cancels polling HTTP and timer waits through context; this deliberately differs from Python zero/negative and between-fetch timer semantics.",
           "tests": [
             "blockstorage/attach_volume_transport_test.go:TestAttachVolumeContractsWaitBudgetStartsAfterCreatedResponse",
             "blockstorage/attach_volume_contracts_test.go:TestAttachVolumeContractsExactWaitStatesTargetFirstAndCallback",
@@ -35384,7 +35384,7 @@
         "Go returns completed accepted phase proof and last accepted waiting evidence alongside read/decode/callback/context/native errors and leaves existing side effects to the caller. Python raises on waiting failure without returning the Nova attachment. Raw evidence is separate from successfully decoded typed results and is not a complete physical-attempt log.",
         "Go uses strict owned canonical JSON fields, nullable response pointers, raw extension precision, literal timestamps and fixed route identities. Absent Nova id stays nil rather than adopting volumeId as Python alternate identity; serverId reads only actual response data, while selected server identity remains in the workflow result. It does not reproduce Python descriptor coercion or Resource object mutation to choose status or route. Optional Nova response attributes remain passive and no arbitrary attachment attrs are added to this device-only cloud helper.",
         "Go captures selected source clients and normal headers while using their original live provider authentication. Source configuration changes between phases are terminal; Connection may initialize or discover services before package callback application. Configured native retry/reauthentication remain in place and packet-level exactly-once is not claimed.",
-        "Go intentionally uses nil or numeric-zero Timeout as no SDK wait deadline and rejects negative Timeout before any name lookup or workflow mutation, including when Wait is false. Pinned Python forwards timeout to Resource waiting after the Nova mutation; utils.iterate_timeout treats numeric zero or negative timeout as immediate ResourceTimeout before its first poll unless an already-target Resource short-circuits first. Positive Go wait deadlines cancel HTTP and timers via context, whereas Python checks elapsed time between fetches and does not interrupt an in-flight fetch or sleep with that loop deadline.",
+        "Go defaults to unlimited waiting and rejects nonpositive timeouts and intervals before any name lookup or workflow mutation, including when Wait is false. Pinned Python forwards timeout to Resource waiting after the Nova mutation; utils.iterate_timeout treats numeric zero or negative timeout as immediate ResourceTimeout before its first poll unless an already-target Resource short-circuits first. Positive Go wait deadlines cancel HTTP and timers via context, whereas Python checks elapsed time between fetches and does not interrupt an in-flight fetch or sleep with that loop deadline.",
         "This mapping closes the directly declared cloud attach_volume parameter/control-flow contract using the documented Go-native representation. It does not promote the separately inventoried Compute create_volume_attachment, Cinder get_volume or generic wait_for_status declarations or their inherited Resource/session/cache behavior; their full SDK reviews remain independent.",
         "Python waits use a fixed poll interval. WithAttachVolumeWaitOptions accepts resource.WithWaitStrategy (fixed, linear or exponential pauses with optional jitter) as a Go-only extension; without it the wait keeps its fixed interval, and the later of resource.WithPollInterval and resource.WithWaitStrategy wins."
       ],
@@ -35486,9 +35486,9 @@
           ]
         },
         {
-          "behavior": "Nil or zero Timeout is unlimited, positive Timeout begins after accepted DELETE body reading/Close and source validation, and negative Timeout fails before lookup or deletion even with wait disabled. Positive deadline and caller context cancel poll HTTP and timer waits. This implements a functional Go wait policy while pinned Python declares timeout but never forwards it to its post-delete lookup or waiter.",
+          "behavior": "Waiting defaults to unlimited. A positive timeout begins after accepted DELETE body reading/Close and source validation. A nonpositive timeout or interval fails before lookup or deletion even with wait disabled. Positive deadline and caller context cancel poll HTTP and timer waits. This implements a functional Go wait policy while pinned Python declares timeout but never forwards it to its post-delete lookup or waiter.",
           "tests": [
-            "blockstorage/detach_volume_transport_test.go:TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndZeroRemainsUnlimited",
+            "blockstorage/detach_volume_transport_test.go:TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndUnlimitedWait",
             "blockstorage/detach_volume_contracts_test.go:TestDetachVolumeContractsWaitTimeoutCancellationAndLaterRejectionKeepLastAccepted",
             "blockstorage/detach_volume_transport_test.go:TestDetachVolumeTransportBlockedPollCancellationKeepsPriorAcceptedObservation",
             "blockstorage/detach_volume_options_test.go:TestDetachVolumeOptionsValidateInactivePolicyAndContextCauses"
@@ -35499,7 +35499,7 @@
           "tests": [
             "blockstorage/detach_volume_contracts_test.go:TestDetachVolumeContractsAvailableBeforeExactFailuresAndStatusOnlyReadiness",
             "blockstorage/detach_volume_contracts_test.go:TestDetachVolumeContractsWaitTimeoutCancellationAndLaterRejectionKeepLastAccepted",
-            "blockstorage/detach_volume_transport_test.go:TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndZeroRemainsUnlimited"
+            "blockstorage/detach_volume_transport_test.go:TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndUnlimitedWait"
           ]
         },
         {
@@ -35569,7 +35569,7 @@
       "differences": [
         "Go accepts explicit Server/Volume resource.Ref values and resolves names once. Pinned cloud helper indexes caller Resource/dict values for IDs and passes strings into the Compute proxy; that proxy may find_server and reverse server/volume arguments through a compatibility heuristic. Go never guesses or swaps the caller roles and fixes deletion to the chosen volume ID, not attachment identity.",
         "Go defaults to the same enabled available wait with two-second polling, exact error failure detection and no SDK wait deadline, but every post-delete observation is a fresh fixed-ID GET with canonical identity/status proof. Pinned cloud helper calls cloud get_volume, which delegates to find_volume and may obtain a Resource that immediately short-circuits on cached available state. Missing post-delete Cinder observations remain failures in both workflows.",
-        "Pinned Python declares timeout but ignores it: it is never passed to get_volume or wait_for_status. Go intentionally honors a positive wait-only Timeout after the Nova acknowledgement has been read and closed, uses nil/zero for unlimited waiting and rejects negative/invalid inactive policies before mutation. Caller context additionally controls every phase; positive context deadlines interrupt polling HTTP and timers rather than only checking elapsed time between Python fetches.",
+        "Pinned Python declares timeout but ignores it: it is never passed to get_volume or wait_for_status. Go intentionally honors a positive wait-only Timeout after the Nova acknowledgement has been read and closed, defaults to unlimited waiting and rejects nonpositive durations even with waiting disabled before mutation. Caller context additionally controls every phase; positive context deadlines interrupt polling HTTP and timers rather than only checking elapsed time between Python fetches.",
         "Python success returns None and an exception exposes no accepted delete or last observed volume through the helper result. Go returns Deleted, LastAccepted and independently owned Ready alongside processing/native/callback/context errors, retains opaque202/204 body bytes without JSON parsing and leaves accepted side effects for caller follow-up. The accepted-phase result is not a complete physical-attempt trace.",
         "Go provides a concrete owned policy and a local PrepareDetachVolumeOptions seam. Connection applies original option callbacks before service discovery and selects Cinder only for waiting or volume Name; package callers may use only Nova with wait false and a volume ID. Direct package calls capture required sources before original callbacks; both use frozen selected client settings and current authentication from original providers.",
         "Go retains raw JSON precision, nullable canonical fields and literal timestamps in its reused volume observation models rather than reproducing mutable Python Resource descriptors, alternate identity, dirty state, cache and injected session/adapter objects. ProgressCallback and caller-selectable failure states are explicit Go extensions; this helper does not expose Cinder force/connector detach action controls.",
@@ -35691,7 +35691,7 @@
           ]
         },
         {
-          "behavior": "Waiting begins after creation response reading, Close, canonical identity binding and source validation. Nil/zero Timeout is unlimited and negative/inactive-invalid policy fails before mutation. Positive context deadline cancels Cinder poll HTTP and timers; parent context bounds every phase. Target available is tested before exact case-insensitive failures, no error-prefix inference occurs and nonnil empty failure states disable matching.",
+          "behavior": "Waiting begins after creation response reading, Close, canonical identity binding and source validation. Waiting defaults to unlimited. A nonpositive timeout or interval fails before mutation. Positive context deadline cancels Cinder poll HTTP and timers; parent context bounds every phase. Target available is tested before exact case-insensitive failures, no error-prefix inference occurs and nonnil empty failure states disable matching.",
           "tests": [
             "blockstorage/create_volume_transport_test.go:TestCreateVolumeTransportWaitBudgetExcludesCreateAndBootableUsesParentContext",
             "blockstorage/create_volume_transport_test.go:TestCreateVolumeTransportWaitCancellationAndLaterFailuresRetainAcceptedCreation",
@@ -35785,7 +35785,7 @@
         "Go covers known Cinder attribute/wire names with concrete common controls and owned raw JSON. It deliberately preserves chosen JSON values without Python int/bool/BoolStr/dict/list descriptor coercion and rejects unknown/private/base_path/microversion controls instead of changing the selected route/session. Wire keys win duplicate alias representations deterministically because Go maps have no Python insertion-order contract; canonical name/description presence and falsey omission still match the cloud helper.",
         "Go fixes every follow-up route to a validated canonical creation id and requires usable canonical status, rejecting unsafe/missing/contradictory response identity without adopting request id, alternate identity or Location. Rich nullable models and raw precision are independent from mutable Python Resource hydration/descriptors, and fields without public typed projection remain in Metadata.Body.",
         "Go always fetches a fresh available observation after creation when effective waiting is enabled; Python may short-circuit a created Resource already in the target cached state. Both apply the literal initial lowercase error check even with wait disabled. Both nonnull bootable values force waiting, false sends no action and true sends a true action after readiness; Go preserves opaque action proof without synthesizing observed bootable state.",
-        "Go intentionally uses nil/numeric-zero Timeout as unlimited waiting and rejects negative/inactive-invalid policies before mutation. Python forwards timeout and its iterate_timeout treats numeric zero/negative as immediate post-creation timeout unless an already-target Resource short-circuits. Positive Go wait context interrupts HTTP/timers while Python checks between fetches. The bootable action uses the original parent context after the wait-only phase, and caller context bounds the full Go workflow.",
+        "Go defaults to unlimited waiting and rejects nonpositive timeouts and intervals even with waiting disabled before mutation. Python forwards timeout and its iterate_timeout treats numeric zero/negative as immediate post-creation timeout unless an already-target Resource short-circuits. Positive Go wait context interrupts HTTP/timers while Python checks between fetches. The bootable action uses the original parent context after the wait-only phase, and caller context bounds the full Go workflow.",
         "Go returns Created/LastAccepted/Ready/BootableSet evidence and original errors after accepted side effects rather than Python returning one mutable Volume or raising without phase results. Error-returning progress callbacks, explicit failure controls and local preparation are Go extensions; no automatic delete or second logical create is added. Accepted phases are not a complete physical-attempt trace.",
         "Connection prepares original callbacks once before cached service selection and chooses Glance only for image Name; package calls capture every supplied source before originals. Configured current authentication and native retry/reauthentication remain in place while source and request ownership are guarded. This is not a packet-level exactly-once promise or arbitrary mutable provider configuration contract.",
         "This mapping closes only the directly declared cloud create_volume size/wait/timeout/image/bootable/known-kwargs workflow under documented Go policies. Separate Python Cinder create/wait/set_bootable, Glance find, inherited Resource/session/cache/API-version declarations retain independent reviews. Connection selects Cinder v3 and this row does not assert full Cinder v2 Resource object semantics or whole-SDK completion.",
@@ -35912,9 +35912,9 @@
           ]
         },
         {
-          "behavior": "Wait-only positive deadline begins after initial lookup and clean mutation acknowledgement reading/Close/guard. Nil/zero Timeout is unlimited; negative Timeout or nonpositive interval fails before HTTP even with waiting disabled. Parent context bounds all phases, while positive wait context interrupts polling HTTP and timers.",
+          "behavior": "Wait-only positive deadline begins after initial lookup and clean mutation acknowledgement reading/Close/guard. Waiting defaults to unlimited. A nonpositive timeout or interval fails before HTTP even with waiting disabled. Parent context bounds all phases, while positive wait context interrupts polling HTTP and timers.",
           "tests": [
-            "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndZeroIsUnlimited",
+            "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndUnlimitedWait",
             "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportWaitCancellationAndLaterRejectionsRetainPreviousProof",
             "blockstorage/delete_volume_options_test.go:TestDeleteVolumeOptionsEffectiveDefaultsReplacementAndLastWins",
             "blockstorage/delete_volume_options_test.go:TestDeleteVolumeOptionsValidateInactivePolicyAndPreserveCancellationCause"
@@ -35936,7 +35936,7 @@
             "blockstorage/delete_volume_contracts_test.go:TestDeleteVolumeContractsWaitHasNoFailureStatesAndFresh404OwnsAbsenceProof",
             "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportWaitCancellationAndLaterRejectionsRetainPreviousProof",
             "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportCapturedHeadersLiveAuthAndSourceGuards",
-            "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndZeroIsUnlimited"
+            "blockstorage/delete_volume_transport_test.go:TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndUnlimitedWait"
           ]
         },
         {
@@ -35998,7 +35998,7 @@
         "Go replaces ambiguous Python name_or_id strings with explicit resource.Ref. IDs use only an initial member GET; Names use exact Collection resolution and then a fresh fixed-ID confirmation GET. Python Resource.find first tries member GET and can fall back after400/403/404 to a detail list matching ID or name. The extra Go confirmation shifts initial absence after a name-list race: Go can returnfalse where Python would ignore a later mutation404 and returntrue.",
         "Go branches on the selected Cinder Microversion, with strict canonical3.<minor> validation and3.23 as the threshold, rather than Python utils.supports_microversion endpoint/default support discovery. Connection may discover a configured latest/range before helper capture; direct helper does no discovery or fallback. Empty Type is normalized on the copied client for consistent native version headers.",
         "Go normal DELETE always includes canonical lowercase cascade=false and selected modern force=true/false. Legacy Force sends pinned Python os-force_delete:null rather than native Gophercloud empty string. Go admits only the documented/native finite mutation status sets plus clean404, preserves opaque responses and rejects arbitrary route/query/body/session controls; existing native leaves retain independent behavior.",
-        "Both helpers default to waiting forever after deletion rather than proxy standalone120s. Go nil/numeric-zero Timeout is unlimited and negative/inactive-invalid policy is rejected before HTTP. Python iterate_timeout treats numeric-zero/negative wait as immediate post-mutation timeout before the first deletion fetch. Positive Go context deadlines interrupt HTTP/timers while Python checks elapsed time between fetches; caller context additionally controls lookup and mutation.",
+        "Both deletion helpers default to unlimited waiting. The standalone proxy defaults to 120 seconds. Go rejects nonpositive durations before HTTP even when waiting is disabled. Python iterate_timeout treats numeric-zero/negative wait as immediate post-mutation timeout before the first deletion fetch. Positive Go context deadlines interrupt HTTP/timers while Python checks elapsed time between fetches; caller context additionally controls lookup and mutation.",
         "Go fresh200 observations require matching safe canonical IDs and strict known nullable types. Missing/null/empty status continues with no failure predicate; pinned Resource.wait_for_delete invokes resource.status.lower() when the Resource has status and may fail forNone. Python falsy fetch and mutable cached Resource behavior are represented by explicit Go404/deleted proof rather than arbitrary object truthiness or seeded hydration.",
         "Python returns one bool or raises. Go exposes Found/Deleted plus independently owned Located/Deletion/LastAccepted/Absent/Ready evidence even after accepted processing errors. Waitfalse Deletedtrue denotes completed request handling, not an observed absence. GET404 is independent absence evidence; mutation404 is retained only as Deletion proof. Error-returning callback0, raw nullable models and local option preparation are explicit Go extensions.",
         "Go only treats a clean direct logical Name miss or clean admitted physical404 as absence/race. Nested transport/native/list/read/Close/context/source failures remain errors with original causes. Captured client settings and fixed request ownership preserve current native authentication/retry without claiming packet-level exactly-once, arbitrary provider mutation, cleanup or rollback.",
@@ -38876,7 +38876,7 @@
         "Configured/authenticated location is captured and recomputed from project descriptors with null snapshot zone; raw location/availability_zone cannot replace it. Explicit selected Cinder microversion is preserved without automatic3.65 discovery/cap/upgrade or v2 selection.",
         "The wait timeout defaults to unlimited and is checked at source loop boundaries without an HTTP-derived context deadline. Parent contexts supply transport/sleep cancellation. A configurable poll interval or wait strategy is a Go extension with a two-second default. Python accepts a zero or negative timeout (no poll) and a zero interval (a 100ms pause); Go rejects them with resource.ErrInvalidOption before HTTP.",
         "Source creation default force=false/wait=true, four kwargs, merged request seed and initial available shortcut are preserved. No automatic native projection, generated names or metadata kwargs are added.",
-        "Python waits use a fixed poll interval. SnapshotMutationWaitOpts.WaitStrategy accepts a resource.WaitStrategy (fixed, linear or exponential pauses with optional jitter) as a Go-only extension; without it the wait keeps its fixed interval, and setting it together with the interval field fails with ErrInvalidOption before HTTP."
+        "Python uses a fixed poll interval. Go also accepts resource.WithWaitStrategy for fixed, linear or exponential delays with optional jitter. When combined with resource.WithPollInterval, the later option wins."
       ],
       "remaining": []
     },
@@ -39011,7 +39011,7 @@
         "Configured/authenticated location is captured and recomputed from project descriptors with null snapshot zone; raw location/availability_zone cannot replace it. Explicit selected Cinder microversion is preserved without automatic3.65 discovery/cap/upgrade or v2 selection.",
         "The wait timeout defaults to unlimited and is checked at source loop boundaries without an HTTP-derived context deadline. Parent contexts supply transport/sleep cancellation. A configurable poll interval or wait strategy is a Go extension with a two-second default. Python accepts a zero or negative timeout (no poll) and a zero interval (a 100ms pause); Go rejects them with resource.ErrInvalidOption before HTTP.",
         "Source deletion default wait=false and empty input false are preserved with nullable bool Deleted. Mutation404 stays terminal; only a clean original concrete polling404 completes. Extra body-fault observation compensates for native ignored rejection Read/Close errors without bypassing native retry.",
-        "Python waits use a fixed poll interval. SnapshotMutationWaitOpts.WaitStrategy accepts a resource.WaitStrategy (fixed, linear or exponential pauses with optional jitter) as a Go-only extension; without it the wait keeps its fixed interval, and setting it together with the interval field fails with ErrInvalidOption before HTTP."
+        "Python uses a fixed poll interval. Go also accepts resource.WithWaitStrategy for fixed, linear or exponential delays with optional jitter. When combined with resource.WithPollInterval, the later option wins."
       ],
       "remaining": []
     },
@@ -39535,7 +39535,7 @@
         "Go errors retain operation/resource/custom context causes and independently owned partial phase results; Source probes use explicit AST/session/response/location stand-ins and are not authenticated Python/OpenStack runtime evidence. No orchestration replay or rollback is added.",
         "The fixed cloud signature has no Fields/display aliases/native extraCreate attributes. Omitted nullabletext serializesnull, explicitempty retained, force/incremental defaults serializefalse; Go typed bool/string domain replaces arbitrary Python arguments.",
         "VolumeID/SnapshotID are literal bodydata, not resource.Ref resolution or generated Backup.id/name. Create response partial merge preserves request-known state while CreatedBackup is actual only.",
-        "Python waits use a fixed poll interval. BackupMutationWaitOpts.WaitStrategy accepts a resource.WaitStrategy (fixed, linear or exponential pauses with optional jitter) as a Go-only extension; without it the wait keeps its fixed interval, and setting it together with the interval field fails with ErrInvalidOption before HTTP."
+        "Python uses a fixed poll interval. Go also accepts resource.WithWaitStrategy for fixed, linear or exponential delays with optional jitter. When combined with resource.WithPollInterval, the later option wins."
       ],
       "remaining": []
     },
@@ -39613,7 +39613,7 @@
           ]
         },
         {
-          "behavior": "DeleteWait defaults false, so admitted acknowledgement plus final guard yields true without later route/status/wait checks. WithWaittrue always performs firstfreshGET even cacheddeleted after used loop-boundary/currentID checks.",
+          "behavior": "Waiting defaults to false. An accepted deletion and successful final guard return true without further checks. WithDeleteVolumeBackupWait(true) checks the time budget and current ID, then fetches fresh state even if the cached status is deleted.",
           "tests": [
             "blockstorage/backup_mutation_contract_test.go:TestDeleteVolumeBackupDefaultWaitOffUsesActualIDAndOpaqueAcknowledgement",
             "blockstorage/backup_mutation_contract_test.go:TestDeleteVolumeBackupForceActionUsesNullAnd364WithoutChangingPollVersion",
@@ -39714,7 +39714,7 @@
         "Go errors retain operation/resource/custom context causes and independently owned partial phase results; Source probes use explicit AST/session/response/location stand-ins and are not authenticated Python/OpenStack runtime evidence. No orchestration replay or rollback is added.",
         "Empty typed identity is a service-free Go no-op but still context/originalcallback checked. Actual Resource presence is not ID truthiness; member missingID seed is logical only, while changed/unusable responseID drives reached safe route policy.",
         "Forced deletion deliberately uses sourceNull action at explicit3.64, even when normal selected version differs; native ForceDelete202/{} remains independently reviewed. Mutation404 is terminal, cleanpoll404 completes only after proof/source/cause guards.",
-        "Python waits use a fixed poll interval. BackupMutationWaitOpts.WaitStrategy accepts a resource.WaitStrategy (fixed, linear or exponential pauses with optional jitter) as a Go-only extension; without it the wait keeps its fixed interval, and setting it together with the interval field fails with ErrInvalidOption before HTTP."
+        "Python uses a fixed poll interval. Go also accepts resource.WithWaitStrategy for fixed, linear or exponential delays with optional jitter. When combined with resource.WithPollInterval, the later option wins."
       ],
       "remaining": []
     },
@@ -41880,7 +41880,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Keys pointer nil/default means all; a nonnil pointer including nil/empty slice or zero-argument WithKeys means explicit none with zero HTTP/discovery after local admission. Explicit UTF-8 keys, including empty/control/path-like text, preserve order and duplicates as body literals with no GET; every final key is validated before earlier actions.",
+          "behavior": "Keys pointer nil/default means all; a nonnil pointer including nil/empty slice or zero-argument WithVolumeImageMetadataDeleteKeys() means explicit none with zero HTTP/discovery after local admission. Explicit UTF-8 keys, including empty/control/path-like text, preserve order and duplicates as body literals with no GET; every final key is validated before earlier actions.",
           "tests": [
             "blockstorage/volume_image_metadata_test.go:TestDeleteVolumeImageMetadataExplicitKeysKeepOrderDuplicatesAndEagerValidation",
             "blockstorage/volume_image_metadata_options_test.go:TestVolumeImageMetadataOptionFactoriesOwnInputsReturnedValuesAndReplacementOrder",
@@ -87794,7 +87794,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET OS-FEDERATION/identity_providers/{name_or_id} first and, after a clean 400, 403 or 404, lists the whole unfiltered collection matching the exact id (name is the id Body key); a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates fail and other GET failures do not fall back.",
+          "behavior": "Find sends GET OS-FEDERATION/identity_providers/{name_or_id} first and, after a clean 400, 403 or 404, lists the whole unfiltered collection matching the exact id (name is the id Body key); a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates fail and other GET failures do not fall back.",
           "tests": [
             "identity/v3/identityproviders/api_test.go:TestIdentityProviderFindFallsBackToList",
             "identity/v3/identityproviders/api_test.go:TestIdentityProviderRejectsInvalidInputBeforeHTTP"
@@ -87983,7 +87983,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET OS-FEDERATION/identity_providers/{idp_id}/protocols/{name_or_id}?idp_id={idp_id} as Resource.find forwards the URI attribute to fetch, then after a clean 400, 403 or 404 lists the protocols without query matching the exact id; missing is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false).",
+          "behavior": "Find sends GET OS-FEDERATION/identity_providers/{idp_id}/protocols/{name_or_id}?idp_id={idp_id} as Resource.find forwards the URI attribute to fetch, then after a clean 400, 403 or 404 lists the protocols without query matching the exact id; missing is nil by default or resource.NotFoundError with request.IgnoreMissing(false).",
           "tests": [
             "identity/v3/federationprotocols/api_test.go:TestFederationProtocolFindSendsIdentityProviderQuery",
             "identity/v3/federationprotocols/api_test.go:TestFederationProtocolRejectsInvalidInputBeforeHTTP"
@@ -88170,7 +88170,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET OS-FEDERATION/service_providers/{name_or_id} first and, after a clean 400, 403 or 404, lists the whole unfiltered collection matching the exact id (name is the id Body key); a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates fail and other GET failures do not fall back.",
+          "behavior": "Find sends GET OS-FEDERATION/service_providers/{name_or_id} first and, after a clean 400, 403 or 404, lists the whole unfiltered collection matching the exact id (name is the id Body key); a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates fail and other GET failures do not fall back.",
           "tests": [
             "identity/v3/serviceproviders/api_test.go:TestServiceProviderFindFallsBackToList",
             "identity/v3/serviceproviders/api_test.go:TestServiceProviderRejectsInvalidInputBeforeHTTP"
@@ -88784,7 +88784,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/flavors/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it adds name=<name_or_id> to the fallback list because name is a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with WithFindIgnoreMissing(false), and does not fall back after a 500.",
+          "behavior": "Find sends GET /v2.0/flavors/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it adds name=<name_or_id> to the fallback list because name is a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with request.IgnoreMissing(false), and does not fall back after a 500.",
           "tests": [
             "network/v2/extensions/flavors/api_test.go:TestPythonFlavorFindFallsBackToNameList"
           ]
@@ -88797,7 +88797,7 @@
         "Python accepts a Resource instance or an ID; Go accepts only an ID string, escapes it as one URL segment and rejects blank, '.', '..' or control-character IDs before HTTP, while Python joins the raw ID into the path.",
         "Python negotiates the microversion; Go sends the configured client microversion (none by default for Neutron), and the Headers/Microversion options are Go extensions.",
         "Python returns a Resource object; Go returns a typed struct whose typed fields are set only when the JSON type matches, plus Resource (Source view by Python name), Wire, Envelope, Header and StatusCode.",
-        "Python **query is passed as request.Query options; ignore_missing=False is WithFindIgnoreMissing(false).",
+        "Python **query is passed as request.Query options; ignore_missing=False is request.IgnoreMissing(false).",
         "Python emits a RemovedInSDK60Warning when ignore_missing is True; Go emits no warning."
       ],
       "remaining": []
@@ -88973,7 +88973,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/service_profiles/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it lists without a name query because name is not a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with WithFindIgnoreMissing(false), and does not fall back after a 500.",
+          "behavior": "Find sends GET /v2.0/service_profiles/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it lists without a name query because name is not a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with request.IgnoreMissing(false), and does not fall back after a 500.",
           "tests": [
             "network/v2/extensions/serviceprofiles/api_test.go:TestPythonServiceProfileFindListsWithoutNameHint"
           ]
@@ -88986,7 +88986,7 @@
         "Python accepts a Resource instance or an ID; Go accepts only an ID string, escapes it as one URL segment and rejects blank, '.', '..' or control-character IDs before HTTP, while Python joins the raw ID into the path.",
         "Python negotiates the microversion; Go sends the configured client microversion (none by default for Neutron), and the Headers/Microversion options are Go extensions.",
         "Python returns a Resource object; Go returns a typed struct whose typed fields are set only when the JSON type matches, plus Resource (Source view by Python name), Wire, Envelope, Header and StatusCode.",
-        "Python **query is passed as request.Query options; ignore_missing=False is WithFindIgnoreMissing(false).",
+        "Python **query is passed as request.Query options; ignore_missing=False is request.IgnoreMissing(false).",
         "Python emits a RemovedInSDK60Warning when ignore_missing is True; Go emits no warning."
       ],
       "remaining": []
@@ -89162,7 +89162,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/metering/metering-labels/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it adds name=<name_or_id> to the fallback list because name is a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with WithFindIgnoreMissing(false), and does not fall back after a 500.",
+          "behavior": "Find sends GET /v2.0/metering/metering-labels/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it adds name=<name_or_id> to the fallback list because name is a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with request.IgnoreMissing(false), and does not fall back after a 500.",
           "tests": [
             "network/v2/extensions/metering/labels/api_test.go:TestPythonMeteringLabelFindFallsBackToNameList"
           ]
@@ -89175,7 +89175,7 @@
         "Python accepts a Resource instance or an ID; Go accepts only an ID string, escapes it as one URL segment and rejects blank, '.', '..' or control-character IDs before HTTP, while Python joins the raw ID into the path.",
         "Python negotiates the microversion; Go sends the configured client microversion (none by default for Neutron), and the Headers/Microversion options are Go extensions.",
         "Python returns a Resource object; Go returns a typed struct whose typed fields are set only when the JSON type matches, plus Resource (Source view by Python name), Wire, Envelope, Header and StatusCode.",
-        "Python **query is passed as request.Query options; ignore_missing=False is WithFindIgnoreMissing(false).",
+        "Python **query is passed as request.Query options; ignore_missing=False is request.IgnoreMissing(false).",
         "Python emits a RemovedInSDK60Warning when ignore_missing is True; Go emits no warning."
       ],
       "remaining": []
@@ -89351,7 +89351,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/metering/metering-label-rules/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it lists without a name query because name is not a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with WithFindIgnoreMissing(false), and does not fall back after a 500.",
+          "behavior": "Find sends GET /v2.0/metering/metering-label-rules/{id} first and, only after a clean 400, 403 or 404, reads the complete list matched on exact ID or name; it lists without a name query because name is not a declared query parameter, returns nil for a missing resource by default and resource.ErrNotFound with request.IgnoreMissing(false), and does not fall back after a 500.",
           "tests": [
             "network/v2/extensions/metering/rules/api_test.go:TestPythonMeteringLabelRuleFindListsWithoutNameHint"
           ]
@@ -89364,7 +89364,7 @@
         "Python accepts a Resource instance or an ID; Go accepts only an ID string, escapes it as one URL segment and rejects blank, '.', '..' or control-character IDs before HTTP, while Python joins the raw ID into the path.",
         "Python negotiates the microversion; Go sends the configured client microversion (none by default for Neutron), and the Headers/Microversion options are Go extensions.",
         "Python returns a Resource object; Go returns a typed struct whose typed fields are set only when the JSON type matches, plus Resource (Source view by Python name), Wire, Envelope, Header and StatusCode.",
-        "Python **query is passed as request.Query options; ignore_missing=False is WithFindIgnoreMissing(false).",
+        "Python **query is passed as request.Query options; ignore_missing=False is request.IgnoreMissing(false).",
         "Python emits a RemovedInSDK60Warning when ignore_missing is True; Go emits no warning."
       ],
       "remaining": []
@@ -89977,7 +89977,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET taas/tap_flows/{name_or_id} with the find query first and, only after a clean 400, 403 or 404, lists taas/tap_flows?name={name_or_id} and matches exact ID or name; a miss returns nil by default and resource.NotFoundError with WithFindIgnoreMissing(false), duplicates and other statuses are wrapped errors.",
+          "behavior": "Find sends GET taas/tap_flows/{name_or_id} with the find query first and, only after a clean 400, 403 or 404, lists taas/tap_flows?name={name_or_id} and matches exact ID or name; a miss returns nil by default and resource.NotFoundError with request.IgnoreMissing(false), duplicates and other statuses are wrapped errors.",
           "tests": [
             "network/v2/extensions/taas/tapflows/python_records_test.go:TestPythonTapFlowFindFallsBackToNameList",
             "network/v2/extensions/taas/tapflows/python_records_test.go:TestPythonTapFlowFindMissing"
@@ -90163,7 +90163,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET taas/tap_services/{name_or_id} with the find query first and, only after a clean 400, 403 or 404, lists taas/tap_services?name={name_or_id} and matches exact ID or name; a miss returns nil by default and resource.NotFoundError with WithFindIgnoreMissing(false), duplicates and other statuses are wrapped errors.",
+          "behavior": "Find sends GET taas/tap_services/{name_or_id} with the find query first and, only after a clean 400, 403 or 404, lists taas/tap_services?name={name_or_id} and matches exact ID or name; a miss returns nil by default and resource.NotFoundError with request.IgnoreMissing(false), duplicates and other statuses are wrapped errors.",
           "tests": [
             "network/v2/extensions/taas/tapservices/python_records_test.go:TestPythonTapServiceFindFallsBackToNameList",
             "network/v2/extensions/taas/tapservices/python_records_test.go:TestPythonTapServiceFindMissing"
@@ -90343,7 +90343,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/sfc/flow_classifiers/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/flow_classifiers with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
+          "behavior": "Find sends GET /v2.0/sfc/flow_classifiers/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/flow_classifiers with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
           "tests": [
             "network/v2/extensions/sfc/flowclassifiers/api_test.go:TestFlowClassifierFindFallsBackToNameList",
             "network/v2/extensions/sfc/flowclassifiers/api_test.go:TestFlowClassifierRejectsInvalidInputBeforeHTTP"
@@ -90532,7 +90532,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/sfc/port_chains/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/port_chains with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
+          "behavior": "Find sends GET /v2.0/sfc/port_chains/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/port_chains with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
           "tests": [
             "network/v2/extensions/sfc/portchains/api_test.go:TestPortChainFindFallsBackToNameList",
             "network/v2/extensions/sfc/portchains/api_test.go:TestPortChainRejectsInvalidInputBeforeHTTP"
@@ -90721,7 +90721,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/sfc/port_pairs/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/port_pairs with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
+          "behavior": "Find sends GET /v2.0/sfc/port_pairs/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/port_pairs with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
           "tests": [
             "network/v2/extensions/sfc/portpairs/api_test.go:TestPortPairFindFallsBackToNameList",
             "network/v2/extensions/sfc/portpairs/api_test.go:TestPortPairRejectsInvalidInputBeforeHTTP"
@@ -90910,7 +90910,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/sfc/port_pair_groups/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/port_pair_groups with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
+          "behavior": "Find sends GET /v2.0/sfc/port_pair_groups/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/port_pair_groups with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
           "tests": [
             "network/v2/extensions/sfc/portpairgroups/api_test.go:TestPortPairGroupFindFallsBackToNameList",
             "network/v2/extensions/sfc/portpairgroups/api_test.go:TestPortPairGroupRejectsInvalidInputBeforeHTTP"
@@ -91099,7 +91099,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET /v2.0/sfc/service_graphs/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/service_graphs with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with WithFindIgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
+          "behavior": "Find sends GET /v2.0/sfc/service_graphs/{name_or_id} with every find query name as query first and, after a clean 400, 403 or 404, lists /v2.0/sfc/service_graphs with the query plus name=name_or_id (unless the query names one) matching exact ID or name; a missing resource is nil by default or resource.NotFoundError with request.IgnoreMissing(false), duplicates return resource.AmbiguousError and other GET failures do not fall back.",
           "tests": [
             "network/v2/extensions/sfc/servicegraphs/api_test.go:TestServiceGraphFindFallsBackToNameList",
             "network/v2/extensions/sfc/servicegraphs/api_test.go:TestServiceGraphRejectsInvalidInputBeforeHTTP"
@@ -93440,7 +93440,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET OS-EP-FILTER/endpoint_groups/{x}; after a clean 400, 403 or 404 it lists OS-EP-FILTER/endpoint_groups?name={x} and matches exact ID or name, returning nil by default, resource.NotFoundError with WithFindIgnoreMissing(false) and resource.AmbiguousError for duplicates, while a 500 does not fall back.",
+          "behavior": "Find sends GET OS-EP-FILTER/endpoint_groups/{x}; after a clean 400, 403 or 404 it lists OS-EP-FILTER/endpoint_groups?name={x} and matches exact ID or name, returning nil by default, resource.NotFoundError with request.IgnoreMissing(false) and resource.AmbiguousError for duplicates, while a 500 does not fall back.",
           "tests": [
             "identity/v3/endpointgroups/python_records_test.go:TestPythonEndpointGroupFindByIDThenName"
           ]
@@ -99103,7 +99103,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find GETs the literal ID, falls back on a clean 404 to a complete list without a name hint and matches name, returning ErrNotFound with WithFindIgnoreMissing(false).",
+          "behavior": "Find GETs the literal ID, falls back on a clean 404 to a complete list without a name hint and matches name, returning ErrNotFound with request.IgnoreMissing(false).",
           "tests": [
             "network/v2/extensions/security/defaultstatefulness/python_records_test.go:TestPythonStatefulnessDeleteListAndFind"
           ]
@@ -101366,7 +101366,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET local_ips/{name_or_id} with the find query first and, only after a clean 400, 403 or 404, lists local_ips?name={name_or_id} and matches exact ID or name; a miss returns nil by default and resource.NotFoundError with WithFindIgnoreMissing(false), duplicates and other statuses are wrapped errors.",
+          "behavior": "Find sends GET local_ips/{name_or_id} with the find query first and, only after a clean 400, 403 or 404, lists local_ips?name={name_or_id} and matches exact ID or name; a miss returns nil by default and resource.NotFoundError with request.IgnoreMissing(false), duplicates and other statuses are wrapped errors.",
           "tests": [
             "network/v2/extensions/localips/python_records_test.go:TestPythonLocalIPFindFallsBackToNameList"
           ]
@@ -101548,7 +101548,7 @@
       ],
       "contracts": [
         {
-          "behavior": "Find sends GET local_ips/{local_ip_id}/port_associations/{name_or_id}?local_ip_id={local_ip_id} with the find query first and, only after a clean 400, 403 or 404, lists the associations without a name hint and matches exact id or name Body values; a miss returns nil by default and resource.NotFoundError with WithFindIgnoreMissing(false), and local_ip query names are rejected.",
+          "behavior": "Find sends GET local_ips/{local_ip_id}/port_associations/{name_or_id}?local_ip_id={local_ip_id} with the find query first and, only after a clean 400, 403 or 404, lists the associations without a name hint and matches exact id or name Body values; a miss returns nil by default and resource.NotFoundError with request.IgnoreMissing(false), and local_ip query names are rejected.",
           "tests": [
             "network/v2/extensions/localipassociations/python_records_test.go:TestPythonLocalIPAssociationFindForwardsParent"
           ]

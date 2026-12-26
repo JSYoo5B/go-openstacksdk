@@ -100,6 +100,14 @@ def main():
     if revision != PIN:
         parser.error("source must be pinned to " + PIN)
     bindings = json.loads(args.bindings.read_text())
+    # Shared base declarations are not additional per-service operations.
+    bases = {}
+    for module, cls in (("proxy", "Proxy"), ("resource", "Resource")):
+        methods = methods_in(source / "openstack" / (module + ".py"), source, {cls})
+        if not methods:
+            parser.error(f"missing public base methods for {cls}")
+        bases[cls] = methods
+    write(args.output / "base_classes.json", {"revision": revision, "classes": bases})
     groups = []
     total = 0
     for path in sorted((source / "openstack").glob("*/v*/_proxy.py")):

@@ -999,7 +999,9 @@
       ],
       "id": "dns/v2/quotas",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/dns/v2/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -1018,7 +1020,9 @@
       ],
       "id": "dns/v2/get_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/dns/v2/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -1041,7 +1045,9 @@
       ],
       "id": "dns/v2/update_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/dns/v2/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -1065,7 +1071,9 @@
       ],
       "id": "dns/v2/delete_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/dns/v2/quotas"
+      ],
       "review": "pending"
     },
     {

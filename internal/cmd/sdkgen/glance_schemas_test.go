@@ -36,7 +36,7 @@ func TestGlanceSchemaDiscoveryPreservesNativeImageBindingsAndDocumentsManualGett
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, text := range []string{"image.Service.Get*Schema", "16 `image.Service.Get*Schema` methods", "GetSchemaOption", "image.Schema", "additionalProperties", "../schemas.md", "actual200", "raw/minimal", "nested collections"} {
+	for _, text := range []string{"image.Service.Get*Schema", "16 `image.Service.Get*Schema` methods", "GetSchemaOption", "image.Schema", "additionalProperties", "../schemas.md", "actual200", "Raw and minimal schema documents", "nested collections"} {
 		if !strings.Contains(string(docs), text) {
 			t.Fatalf("missing schema discovery policy: %s", text)
 		}

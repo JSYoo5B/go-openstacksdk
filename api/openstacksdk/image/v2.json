@@ -345,7 +345,8 @@
       "id": "image/v2/import_image",
       "kind": "proxy",
       "candidates": [
-        "github.com/JSYoo5B/go-openstacksdk/image/v2/images"
+        "github.com/JSYoo5B/go-openstacksdk/image/v2/images",
+        "github.com/JSYoo5B/go-openstacksdk/image/v2/serviceinfo"
       ],
       "review": "pending"
     },
@@ -498,7 +499,8 @@
       "id": "image/v2/delete_image",
       "kind": "proxy",
       "candidates": [
-        "github.com/JSYoo5B/go-openstacksdk/image/v2/images"
+        "github.com/JSYoo5B/go-openstacksdk/image/v2/images",
+        "github.com/JSYoo5B/go-openstacksdk/image/v2/serviceinfo"
       ],
       "review": "pending"
     },
@@ -1904,7 +1906,9 @@
       ],
       "id": "image/v2/stores",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/image/v2/serviceinfo"
+      ],
       "review": "pending"
     },
     {

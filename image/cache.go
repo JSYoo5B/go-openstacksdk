@@ -18,7 +18,8 @@ import (
 // read and closed. Clear's zero target means both cache and queue and omits the
 // header. Clean returns an actual200 opaque response; Prune returns actual200
 // counts. No discovery, active prefetch, automatic fanout or completion
-// inference is added.
+// inference is added. The Python version-cap hint of 2.15 does not trigger
+// version negotiation here. CachedImageNodes returns passive node URLs.
 func (s *Service) GetImageCache(ctx context.Context, options ...CacheOption) (*ImageCache, error) {
 	prepared, err := s.prepareCommonCache(ctx, nil, options)
 	if err != nil {

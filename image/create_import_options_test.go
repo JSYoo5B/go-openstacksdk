@@ -138,7 +138,7 @@ func createImportWaitIs(config CreateImportOpts, timeout time.Duration, failures
 }
 
 func TestCreateImportWaitOptionsHaveConcretePreflightPolicy(t *testing.T) {
-	for _, value := range [][]resource.WaitOption{{resource.WithTimeout(-time.Second)}, {resource.WithPollInterval(0)}, {resource.WithFailureStates(" ")}, {nil}, {resource.WithProgress(make(chan int))}, {resource.WithStatusAttribute("status")}} {
+	for _, value := range [][]resource.WaitOption{{resource.WithTimeout(0)}, {resource.WithTimeout(-time.Second)}, {resource.WithPollInterval(0)}, {resource.WithPollInterval(-time.Second)}, {resource.WithFailureStates(" ")}, {nil}, {resource.WithProgress(make(chan int))}, {resource.WithStatusAttribute("status")}} {
 		_, err := prepareCreateImportWait(CreateImportOpts{Wait: true, WaitOptions: value})
 		if !errors.Is(err, resource.ErrInvalidOption) {
 			t.Fatalf("value=%+v err=%v", value, err)

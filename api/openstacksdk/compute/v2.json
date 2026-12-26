@@ -987,7 +987,9 @@
       ],
       "id": "compute/v2/get_limits",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/compute/v2/limits"
+      ],
       "review": "pending"
     },
     {
@@ -3413,7 +3415,9 @@
       ],
       "id": "compute/v2/get_quota_set",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/compute/v2/quotasets"
+      ],
       "review": "pending"
     },
     {
@@ -3433,7 +3437,9 @@
       ],
       "id": "compute/v2/get_quota_set_defaults",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/compute/v2/quotasets"
+      ],
       "review": "pending"
     },
     {
@@ -3457,7 +3463,9 @@
       ],
       "id": "compute/v2/revert_quota_set",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/compute/v2/quotasets"
+      ],
       "review": "pending"
     },
     {
@@ -3489,7 +3497,9 @@
       ],
       "id": "compute/v2/update_quota_set",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/compute/v2/quotasets"
+      ],
       "review": "pending"
     },
     {

@@ -98,7 +98,7 @@ func TestDeleteVolumeOptionsCallbacksRunOnceAndRetainedHandlesCannotRewritePrepa
 
 func TestDeleteVolumeOptionsValidateInactivePolicyAndPreserveCancellationCause(t *testing.T) {
 	negative, zero := -time.Second, time.Duration(0)
-	for _, option := range []blockstorage.DeleteVolumeOption{nil, blockstorage.WithDeleteVolumeWaitOptions(resource.WithTimeout(negative)), blockstorage.WithDeleteVolumeWaitOptions(resource.WithPollInterval(zero)), blockstorage.WithDeleteVolumeWaitOptions(resource.WithPollInterval(negative))} {
+	for _, option := range []blockstorage.DeleteVolumeOption{nil, blockstorage.WithDeleteVolumeWaitOptions(resource.WithTimeout(negative)), blockstorage.WithDeleteVolumeWaitOptions(resource.WithTimeout(zero)), blockstorage.WithDeleteVolumeWaitOptions(resource.WithPollInterval(zero)), blockstorage.WithDeleteVolumeWaitOptions(resource.WithPollInterval(negative))} {
 		_, err := blockstorage.PrepareDeleteVolumeOptions(context.Background(), blockstorage.WithDeleteVolumeWait(false), option)
 		if !errors.Is(err, resource.ErrInvalidOption) {
 			t.Fatalf("inactive policy accepted: %v", err)

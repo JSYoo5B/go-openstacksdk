@@ -243,7 +243,7 @@ func TestDetachVolumeTransportSnapshotsHeadersLiveDistinctProvidersAndSourceGuar
 	})
 }
 
-func TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndZeroRemainsUnlimited(t *testing.T) {
+func TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndUnlimitedWait(t *testing.T) {
 	t.Run("positive budget excludes opaque body handling", func(t *testing.T) {
 		cloud := testcloud.New(t)
 		nova, cinder := detachVolumeContractClients(cloud)
@@ -265,7 +265,7 @@ func TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndZeroRemainsUnlimited
 			t.Fatalf("result=%+v error=%v calls=%d", result, err, calls.Load())
 		}
 	})
-	t.Run("zero budget permits nonterminal then next poll", func(t *testing.T) {
+	t.Run("unlimited wait permits nonterminal then next poll", func(t *testing.T) {
 		cloud := testcloud.New(t)
 		nova, cinder := detachVolumeContractClients(cloud)
 		var calls, callbacks atomic.Int32
@@ -279,7 +279,7 @@ func TestDetachVolumeTransportWaitBudgetStartsAfterDeleteAndZeroRemainsUnlimited
 			case 3:
 				testcloud.JSON(w, 200, detachVolumeContractObservation("available", `null`))
 			default:
-				t.Error("unexpected zero-budget phase", r.Method, r.URL)
+				t.Error("unexpected unlimited wait phase", r.Method, r.URL)
 				w.WriteHeader(500)
 			}
 		})

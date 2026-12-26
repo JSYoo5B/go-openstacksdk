@@ -205,7 +205,9 @@
       ],
       "id": "message/v2/create_subscription",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/messaging/v2/subscriptions"
+      ],
       "review": "pending"
     },
     {
@@ -228,7 +230,9 @@
       ],
       "id": "message/v2/subscriptions",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/messaging/v2/subscriptions"
+      ],
       "review": "pending"
     },
     {
@@ -251,7 +255,9 @@
       ],
       "id": "message/v2/get_subscription",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/messaging/v2/subscriptions"
+      ],
       "review": "pending"
     },
     {
@@ -279,7 +285,9 @@
       ],
       "id": "message/v2/delete_subscription",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/messaging/v2/subscriptions"
+      ],
       "review": "pending"
     },
     {

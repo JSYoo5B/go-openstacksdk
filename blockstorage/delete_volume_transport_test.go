@@ -354,7 +354,7 @@ func TestDeleteVolumeTransportCapturedHeadersLiveAuthAndSourceGuards(t *testing.
 	}
 }
 
-func TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndZeroIsUnlimited(t *testing.T) {
+func TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndUnlimitedWait(t *testing.T) {
 	cloud := testcloud.New(t)
 	client := deleteVolumeContractClient(cloud, "3.23")
 	var calls atomic.Int32
@@ -386,7 +386,7 @@ func TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndZeroIsUnl
 	if err != nil || !result.Deleted || result.Ready == nil || calls.Load() != 3 {
 		t.Fatal(result, err, calls.Load())
 	}
-	t.Run("explicit zero waits past a nonterminal result", func(t *testing.T) {
+	t.Run("unlimited wait continues past a nonterminal result", func(t *testing.T) {
 		cloud := testcloud.New(t)
 		client := deleteVolumeContractClient(cloud, "3.23")
 		var calls, callbacks atomic.Int32
@@ -403,7 +403,7 @@ func TestDeleteVolumeTransportWaitBudgetStartsAfterLookupAndMutationAndZeroIsUnl
 				w.WriteHeader(404)
 				_, _ = w.Write([]byte{0, 0xff})
 			default:
-				t.Error("zero budget issued extra mutation/poll", r.Method, r.URL)
+				t.Error("unlimited wait issued extra mutation/poll", r.Method, r.URL)
 				w.WriteHeader(500)
 			}
 		})

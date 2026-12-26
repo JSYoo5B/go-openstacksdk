@@ -2,6 +2,12 @@
 
 Python openstacksdk mappings, contracts and differences for these operations are recorded in the review ledger, `api/sdk_reviews.json`.
 
+## Missing resources
+
+Use `request.IgnoreMissing(false)` for strict lookup on service-specific Find operations that accept this shared request option, including Neutron flavors and Keystone identity providers. Those operations otherwise return a nil result without an error for a missing resource. Check for `resource.ErrNotFound` with `errors.Is`.
+
+The common collection accepts an explicit reference. `Collection.Find(ctx, resource.Name(name))` treats a missing name as an error by default. Pass `resource.WithIgnoreMissing()` to allow absence. A duplicate name remains ambiguous. `FindIdentity` has its own `resource.WithIdentityFindIgnoreMissing(false)` option.
+
 ## Usage examples
 
 See `example_finding_identities1_test.go` in [example_docs_test.go](../example_docs_test.go), compiled by `go test`.

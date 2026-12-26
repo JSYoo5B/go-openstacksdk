@@ -363,7 +363,9 @@
       ],
       "id": "orchestration/v1/resources",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/orchestration/v1/stackresources"
+      ],
       "review": "pending"
     },
     {

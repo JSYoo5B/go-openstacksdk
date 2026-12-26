@@ -437,7 +437,9 @@
       ],
       "id": "key_manager/v1/secret_stores",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretstores"
+      ],
       "review": "pending"
     },
     {
@@ -451,7 +453,9 @@
       ],
       "id": "key_manager/v1/get_global_default_secret_store",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretstores"
+      ],
       "review": "pending"
     },
     {
@@ -465,7 +469,9 @@
       ],
       "id": "key_manager/v1/get_preferred_secret_store",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretstores"
+      ],
       "review": "pending"
     },
     {
@@ -551,7 +557,9 @@
       ],
       "id": "key_manager/v1/get_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -573,7 +581,8 @@
       "id": "key_manager/v1/get_secret_acl",
       "kind": "proxy",
       "candidates": [
-        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets"
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets",
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretacls"
       ],
       "review": "pending"
     },
@@ -600,7 +609,8 @@
       "id": "key_manager/v1/set_secret_acl",
       "kind": "proxy",
       "candidates": [
-        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets"
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets",
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretacls"
       ],
       "review": "pending"
     },
@@ -627,7 +637,8 @@
       "id": "key_manager/v1/update_secret_acl",
       "kind": "proxy",
       "candidates": [
-        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets"
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets",
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretacls"
       ],
       "review": "pending"
     },
@@ -655,7 +666,8 @@
       "id": "key_manager/v1/delete_secret_acl",
       "kind": "proxy",
       "candidates": [
-        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets"
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secrets",
+        "github.com/JSYoo5B/go-openstacksdk/keymanager/v1/secretacls"
       ],
       "review": "pending"
     },

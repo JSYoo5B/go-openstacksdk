@@ -103,6 +103,7 @@ func TestDetachVolumeOptionsValidateInactivePolicyAndContextCauses(t *testing.T)
 	for _, option := range []blockstorage.DetachVolumeOption{
 		nil,
 		blockstorage.WithDetachVolumeWaitOptions(resource.WithTimeout(negative)),
+		blockstorage.WithDetachVolumeWaitOptions(resource.WithTimeout(zero)),
 		blockstorage.WithDetachVolumeWaitOptions(resource.WithPollInterval(zero)),
 		blockstorage.WithDetachVolumeWaitOptions(resource.WithFailureStates(" ")),
 		blockstorage.WithDetachVolumeWaitOptions(resource.WithFailureStates("error\n")),

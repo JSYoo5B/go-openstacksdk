@@ -18,6 +18,8 @@ import (
 // preserve canonical fields, omitted/null values and exact raw JSON, including
 // bool/object additionalProperties. Names, links and URLs remain passive data,
 // without ID lookup, pagination, automatic validation or Resource cache.
+// Raw and minimal schema documents retain their distinct shapes. The SDK
+// preserves nested collections without flattening their item definitions.
 type Schema struct {
 	resource.Metadata
 	Name                 *string                    `json:"name"`

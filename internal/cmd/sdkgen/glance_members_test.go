@@ -31,7 +31,7 @@ func TestGlanceMemberWorkflowsPreserveNativeScopeAndConcreteDefaults(t *testing.
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, text := range []string{"AddImageMember", "GetImageMember", "UpdateImageMember", "RemoveImageMember", "FindImageMember", "ListImageMembers", "AllImageMembers", "../members.md", "nil IgnoreMissing", "GET404", "DELETE404", "lazy finite", "MaxItems", "timestamp strings", "Members.InImage"} {
+	for _, text := range []string{"AddImageMember", "GetImageMember", "UpdateImageMember", "RemoveImageMember", "FindImageMember", "ListImageMembers", "AllImageMembers", "../members.md", "nil IgnoreMissing", "GET404", "DELETE404", "lazy finite", "MaxItems", "Timestamps retain the server's string tokens", "Members.InImage"} {
 		if !strings.Contains(string(docs), text) {
 			t.Fatalf("missing member contract: %s", text)
 		}

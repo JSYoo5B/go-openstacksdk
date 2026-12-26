@@ -120,6 +120,7 @@ func TestAttachVolumeOptionsValidateInactiveWaitPolicyAndStopOnGuardFailure(t *t
 		func(c *AttachVolumeOpts) error { c.Device = "device\nheader"; return nil },
 		func(c *AttachVolumeOpts) error { c.Device = string([]byte{0xff}); return nil },
 		WithAttachVolumeWaitOptions(resource.WithTimeout(negative)),
+		WithAttachVolumeWaitOptions(resource.WithTimeout(zero)),
 		WithAttachVolumeWaitOptions(resource.WithPollInterval(zero)),
 		WithAttachVolumeWaitOptions(resource.WithFailureStates(" ")),
 		WithAttachVolumeWaitOptions(resource.WithFailureStates("error\n")),

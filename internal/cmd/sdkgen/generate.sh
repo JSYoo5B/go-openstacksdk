@@ -21,4 +21,9 @@ if [ -z "$python_source" ]; then
     git -C "$python_source" checkout -q --detach FETCH_HEAD
 fi
 (cd "$upstream_dir" && go list -mod=readonly -deps -export -json ./openstack/... > "$generation_tmp/packages.json")
+if [ "${1:-}" = "--verify" ]; then
+    OPENSTACKSDK_SOURCE="$python_source" GOPHERCLOUD_METADATA="$generation_tmp/packages.json" \
+        go test -count=1 ./internal/cmd/sdkgen
+    python3 internal/cmd/parity/inventory.py --source "$python_source"
+fi
 go run ./internal/cmd/sdkgen -metadata "$generation_tmp/packages.json" -output "$sdk_root" -openstacksdk-source "$python_source"

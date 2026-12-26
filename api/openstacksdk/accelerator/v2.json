@@ -17,7 +17,9 @@
       ],
       "id": "accelerator/v2/deployables",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deployables"
+      ],
       "review": "pending"
     },
     {
@@ -42,7 +44,9 @@
       ],
       "id": "accelerator/v2/get_deployable",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deployables"
+      ],
       "review": "pending"
     },
     {
@@ -65,7 +69,9 @@
       ],
       "id": "accelerator/v2/patch_deployable",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deployables"
+      ],
       "review": "pending"
     },
     {
@@ -89,7 +95,9 @@
       ],
       "id": "accelerator/v2/update_deployable",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deployables"
+      ],
       "review": "pending"
     },
     {
@@ -108,7 +116,9 @@
       ],
       "id": "accelerator/v2/devices",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/devices"
+      ],
       "review": "pending"
     },
     {
@@ -133,7 +143,9 @@
       ],
       "id": "accelerator/v2/get_device",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/devices"
+      ],
       "review": "pending"
     },
     {
@@ -152,7 +164,9 @@
       ],
       "id": "accelerator/v2/enable_device",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/devices"
+      ],
       "review": "pending"
     },
     {
@@ -171,7 +185,9 @@
       ],
       "id": "accelerator/v2/disable_device",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/devices"
+      ],
       "review": "pending"
     },
     {
@@ -190,7 +206,9 @@
       ],
       "id": "accelerator/v2/device_profiles",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deviceprofiles"
+      ],
       "review": "pending"
     },
     {
@@ -209,7 +227,9 @@
       ],
       "id": "accelerator/v2/create_device_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deviceprofiles"
+      ],
       "review": "pending"
     },
     {
@@ -233,7 +253,9 @@
       ],
       "id": "accelerator/v2/delete_device_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deviceprofiles"
+      ],
       "review": "pending"
     },
     {
@@ -258,7 +280,9 @@
       ],
       "id": "accelerator/v2/get_device_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/deviceprofiles"
+      ],
       "review": "pending"
     },
     {
@@ -277,7 +301,9 @@
       ],
       "id": "accelerator/v2/accelerator_requests",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/acceleratorrequests"
+      ],
       "review": "pending"
     },
     {
@@ -296,7 +322,9 @@
       ],
       "id": "accelerator/v2/create_accelerator_request",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/acceleratorrequests"
+      ],
       "review": "pending"
     },
     {
@@ -320,7 +348,9 @@
       ],
       "id": "accelerator/v2/delete_accelerator_request",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/acceleratorrequests"
+      ],
       "review": "pending"
     },
     {
@@ -345,7 +375,9 @@
       ],
       "id": "accelerator/v2/get_accelerator_request",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/acceleratorrequests"
+      ],
       "review": "pending"
     },
     {
@@ -368,7 +400,9 @@
       ],
       "id": "accelerator/v2/patch_accelerator_request",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/acceleratorrequests"
+      ],
       "review": "pending"
     },
     {
@@ -392,7 +426,9 @@
       ],
       "id": "accelerator/v2/update_accelerator_request",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/acceleratorrequests"
+      ],
       "review": "pending"
     },
     {
@@ -411,7 +447,9 @@
       ],
       "id": "accelerator/v2/attributes",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/attributes"
+      ],
       "review": "pending"
     },
     {
@@ -430,7 +468,9 @@
       ],
       "id": "accelerator/v2/create_attribute",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/attributes"
+      ],
       "review": "pending"
     },
     {
@@ -454,7 +494,9 @@
       ],
       "id": "accelerator/v2/delete_attribute",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/attributes"
+      ],
       "review": "pending"
     },
     {
@@ -479,7 +521,9 @@
       ],
       "id": "accelerator/v2/get_attribute",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/accelerator/v2/attributes"
+      ],
       "review": "pending"
     },
     {

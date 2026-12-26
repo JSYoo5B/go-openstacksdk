@@ -19,7 +19,8 @@ import (
 // the server owns storage, permissions and eventual content verification.
 //
 // `image.Service.AddImageLocation` submits a URL and optional validation hash
-// through a fixed POST, retaining actual202 acknowledgement.
+// through a fixed POST, retaining actual202 acknowledgement. Omitted
+// validation data sends an empty validation_data object.
 // `GetImageLocations` performs one body/query-free GET200 of a finite array and
 // returns URLs, metadata and original response. Native location-set PATCH
 // remains available; location IDs, pagination and completed hash verification

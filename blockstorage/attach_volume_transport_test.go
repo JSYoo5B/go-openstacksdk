@@ -278,7 +278,7 @@ func TestAttachVolumeContractsWaitBudgetStartsAfterCreatedResponse(t *testing.T)
 	if err != nil || result.Ready == nil || calls.Load() != 3 {
 		t.Fatalf("result=%+v error=%v calls=%d", result, err, calls.Load())
 	}
-	t.Run("explicit zero is unlimited through a nonterminal observation", func(t *testing.T) {
+	t.Run("unlimited wait continues through a nonterminal observation", func(t *testing.T) {
 		cloud := testcloud.New(t)
 		nova, cinder := attachVolumeContractClients(cloud)
 		var calls, callbacks atomic.Int32
@@ -296,7 +296,7 @@ func TestAttachVolumeContractsWaitBudgetStartsAfterCreatedResponse(t *testing.T)
 				attachVolumeContractWire(t, r, http.MethodGet, attachVolumeContractVolumePath, "test-token")
 				testcloud.JSON(w, 200, attachVolumeContractObservation("in-use", `null`))
 			default:
-				t.Error("unexpected explicit-zero phase", r.Method, r.URL)
+				t.Error("unexpected unlimited wait phase", r.Method, r.URL)
 				w.WriteHeader(500)
 			}
 		})

@@ -2400,7 +2400,9 @@
       ],
       "id": "block_storage/v3/get_limits",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/blockstorage/v3/limits"
+      ],
       "review": "pending"
     },
     {
@@ -3913,7 +3915,9 @@
       ],
       "id": "block_storage/v3/get_quota_set",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/blockstorage/v3/quotasets"
+      ],
       "review": "pending"
     },
     {
@@ -3934,7 +3938,9 @@
       ],
       "id": "block_storage/v3/get_quota_set_defaults",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/blockstorage/v3/quotasets"
+      ],
       "review": "pending"
     },
     {
@@ -3959,7 +3965,9 @@
       ],
       "id": "block_storage/v3/revert_quota_set",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/blockstorage/v3/quotasets"
+      ],
       "review": "pending"
     },
     {
@@ -3984,7 +3992,9 @@
       ],
       "id": "block_storage/v3/update_quota_set",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/blockstorage/v3/quotasets"
+      ],
       "review": "pending"
     },
     {

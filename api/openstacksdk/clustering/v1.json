@@ -12,7 +12,9 @@
       ],
       "id": "clustering/v1/get_build_info",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/buildinfo"
+      ],
       "review": "pending"
     },
     {
@@ -31,7 +33,9 @@
       ],
       "id": "clustering/v1/profile_types",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiletypes"
+      ],
       "review": "pending"
     },
     {
@@ -50,7 +54,9 @@
       ],
       "id": "clustering/v1/get_profile_type",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiletypes"
+      ],
       "review": "pending"
     },
     {
@@ -69,7 +75,9 @@
       ],
       "id": "clustering/v1/policy_types",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policytypes"
+      ],
       "review": "pending"
     },
     {
@@ -88,7 +96,9 @@
       ],
       "id": "clustering/v1/get_policy_type",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policytypes"
+      ],
       "review": "pending"
     },
     {
@@ -107,7 +117,9 @@
       ],
       "id": "clustering/v1/create_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiles"
+      ],
       "review": "pending"
     },
     {
@@ -131,7 +143,9 @@
       ],
       "id": "clustering/v1/delete_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiles"
+      ],
       "review": "pending"
     },
     {
@@ -155,7 +169,9 @@
       ],
       "id": "clustering/v1/find_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiles"
+      ],
       "review": "pending"
     },
     {
@@ -174,7 +190,9 @@
       ],
       "id": "clustering/v1/get_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiles"
+      ],
       "review": "pending"
     },
     {
@@ -193,7 +211,9 @@
       ],
       "id": "clustering/v1/profiles",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiles"
+      ],
       "review": "pending"
     },
     {
@@ -216,7 +236,9 @@
       ],
       "id": "clustering/v1/update_profile",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiles"
+      ],
       "review": "pending"
     },
     {
@@ -254,7 +276,9 @@
       ],
       "id": "clustering/v1/create_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -284,7 +308,10 @@
       ],
       "id": "clustering/v1/delete_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters",
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/actions"
+      ],
       "review": "pending"
     },
     {
@@ -308,7 +335,9 @@
       ],
       "id": "clustering/v1/find_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -327,7 +356,9 @@
       ],
       "id": "clustering/v1/get_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -346,7 +377,9 @@
       ],
       "id": "clustering/v1/clusters",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -369,7 +402,9 @@
       ],
       "id": "clustering/v1/update_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -388,7 +423,9 @@
       ],
       "id": "clustering/v1/fetch_cluster_metadata",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -408,7 +445,9 @@
       ],
       "id": "clustering/v1/get_cluster_metadata",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -431,7 +470,9 @@
       ],
       "id": "clustering/v1/set_cluster_metadata",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -455,7 +496,9 @@
       ],
       "id": "clustering/v1/delete_cluster_metadata",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -478,7 +521,9 @@
       ],
       "id": "clustering/v1/add_nodes_to_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -505,7 +550,9 @@
       ],
       "id": "clustering/v1/remove_nodes_from_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -528,7 +575,9 @@
       ],
       "id": "clustering/v1/replace_nodes_in_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -552,7 +601,9 @@
       ],
       "id": "clustering/v1/scale_out_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -576,7 +627,9 @@
       ],
       "id": "clustering/v1/scale_in_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -599,7 +652,9 @@
       ],
       "id": "clustering/v1/resize_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -626,7 +681,9 @@
       ],
       "id": "clustering/v1/attach_policy_to_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -649,7 +706,9 @@
       ],
       "id": "clustering/v1/detach_policy_from_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -676,7 +735,9 @@
       ],
       "id": "clustering/v1/update_cluster_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -704,7 +765,9 @@
       ],
       "id": "clustering/v1/collect_cluster_attrs",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -727,7 +790,9 @@
       ],
       "id": "clustering/v1/check_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -750,7 +815,9 @@
       ],
       "id": "clustering/v1/recover_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -777,7 +844,9 @@
       ],
       "id": "clustering/v1/perform_operation_on_cluster",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters"
+      ],
       "review": "pending"
     },
     {
@@ -796,7 +865,9 @@
       ],
       "id": "clustering/v1/create_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -826,7 +897,10 @@
       ],
       "id": "clustering/v1/delete_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes",
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/actions"
+      ],
       "review": "pending"
     },
     {
@@ -850,7 +924,9 @@
       ],
       "id": "clustering/v1/find_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -875,7 +951,9 @@
       ],
       "id": "clustering/v1/get_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -894,7 +972,9 @@
       ],
       "id": "clustering/v1/nodes",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -917,7 +997,9 @@
       ],
       "id": "clustering/v1/update_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -940,7 +1022,9 @@
       ],
       "id": "clustering/v1/check_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -963,7 +1047,9 @@
       ],
       "id": "clustering/v1/recover_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -987,7 +1073,9 @@
       ],
       "id": "clustering/v1/adopt_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -1014,7 +1102,9 @@
       ],
       "id": "clustering/v1/perform_operation_on_node",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/nodes"
+      ],
       "review": "pending"
     },
     {
@@ -1033,7 +1123,9 @@
       ],
       "id": "clustering/v1/create_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policies"
+      ],
       "review": "pending"
     },
     {
@@ -1057,7 +1149,9 @@
       ],
       "id": "clustering/v1/delete_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policies"
+      ],
       "review": "pending"
     },
     {
@@ -1081,7 +1175,9 @@
       ],
       "id": "clustering/v1/find_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policies"
+      ],
       "review": "pending"
     },
     {
@@ -1100,7 +1196,9 @@
       ],
       "id": "clustering/v1/get_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policies"
+      ],
       "review": "pending"
     },
     {
@@ -1119,7 +1217,9 @@
       ],
       "id": "clustering/v1/policies",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policies"
+      ],
       "review": "pending"
     },
     {
@@ -1142,7 +1242,9 @@
       ],
       "id": "clustering/v1/update_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/policies"
+      ],
       "review": "pending"
     },
     {
@@ -1186,7 +1288,10 @@
       ],
       "id": "clustering/v1/cluster_policies",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters",
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusterpolicies"
+      ],
       "review": "pending"
     },
     {
@@ -1210,7 +1315,10 @@
       ],
       "id": "clustering/v1/get_cluster_policy",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusters",
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/clusterpolicies"
+      ],
       "review": "pending"
     },
     {
@@ -1229,7 +1337,9 @@
       ],
       "id": "clustering/v1/create_receiver",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/receivers"
+      ],
       "review": "pending"
     },
     {
@@ -1252,7 +1362,9 @@
       ],
       "id": "clustering/v1/update_receiver",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/receivers"
+      ],
       "review": "pending"
     },
     {
@@ -1276,7 +1388,9 @@
       ],
       "id": "clustering/v1/delete_receiver",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/receivers"
+      ],
       "review": "pending"
     },
     {
@@ -1300,7 +1414,9 @@
       ],
       "id": "clustering/v1/find_receiver",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/receivers"
+      ],
       "review": "pending"
     },
     {
@@ -1319,7 +1435,9 @@
       ],
       "id": "clustering/v1/get_receiver",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/receivers"
+      ],
       "review": "pending"
     },
     {
@@ -1338,7 +1456,9 @@
       ],
       "id": "clustering/v1/receivers",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/receivers"
+      ],
       "review": "pending"
     },
     {
@@ -1357,7 +1477,9 @@
       ],
       "id": "clustering/v1/get_action",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/actions"
+      ],
       "review": "pending"
     },
     {
@@ -1376,7 +1498,9 @@
       ],
       "id": "clustering/v1/actions",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/actions"
+      ],
       "review": "pending"
     },
     {
@@ -1399,7 +1523,9 @@
       ],
       "id": "clustering/v1/update_action",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/actions"
+      ],
       "review": "pending"
     },
     {
@@ -1418,7 +1544,9 @@
       ],
       "id": "clustering/v1/get_event",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/events"
+      ],
       "review": "pending"
     },
     {
@@ -1437,7 +1565,9 @@
       ],
       "id": "clustering/v1/events",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/events"
+      ],
       "review": "pending"
     },
     {
@@ -1456,7 +1586,9 @@
       ],
       "id": "clustering/v1/services",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/services"
+      ],
       "review": "pending"
     },
     {
@@ -1475,7 +1607,9 @@
       ],
       "id": "clustering/v1/list_profile_type_operations",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/clustering/v1/profiletypes"
+      ],
       "review": "pending"
     },
     {

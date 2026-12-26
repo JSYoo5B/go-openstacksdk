@@ -13,9 +13,9 @@ import sys
 
 FLOWS = [
     ("server-network", "Server/network", [
-        (".", "TestConnectionAutomaticCreateOwnsNamedDependencyPagesAndLifetime"),
-        (".", "TestConnectionServerFloatingIPOrdersWaitsAndPreservesPartialResults"),
-        (".", "TestConnectionNetworkMutationRefreshesGetterDefaultNICAndFloatingRoles"),
+        ("./connectiontest", "TestConnectionAutomaticCreateOwnsNamedDependencyPagesAndLifetime"),
+        ("./connectiontest", "TestConnectionServerFloatingIPOrdersWaitsAndPreservesPartialResults"),
+        ("./connectiontest", "TestConnectionNetworkMutationRefreshesGetterDefaultNICAndFloatingRoles"),
     ]),
     ("volume", "Volume creation, attachment and default waits", [
         ("./blockstorage", "TestCreateVolumeContractsDefaultFreshWaitAndIndependentOwnedResults"),
@@ -26,10 +26,10 @@ FLOWS = [
         ("./image", "TestDownloadToDefaultSequenceAndEvidence"),
     ]),
     ("secret", "Secret metadata/payload reads", [
-        (".", "TestConnectionKeyManagerSecretFetchSharedClientAndLiveToken"),
+        ("./connectiontest", "TestConnectionKeyManagerSecretFetchSharedClientAndLiveToken"),
     ]),
     ("object", "Swift requests and checksum-based upload skipping", [
-        (".", "TestConnectionObjectCreateSharesClientAndOwnsSources"),
+        ("./connectiontest", "TestConnectionObjectCreateSharesClientAndOwnsSources"),
     ]),
 ]
 

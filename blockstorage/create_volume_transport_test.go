@@ -290,7 +290,7 @@ func TestCreateVolumeTransportWaitBudgetExcludesCreateAndBootableUsesParentConte
 	if err != nil || result.Ready == nil || result.BootableSet == nil || string(result.BootableSet.Body) != "opaque" || calls.Load() != 3 {
 		t.Fatalf("result=%+v error=%v calls=%d", result, err, calls.Load())
 	}
-	t.Run("zero budget permits a nonterminal observation and next poll", func(t *testing.T) {
+	t.Run("unlimited wait permits a nonterminal observation and next poll", func(t *testing.T) {
 		cloud := testcloud.New(t)
 		cinder, _ := createVolumeContractClients(cloud)
 		var calls, callbacks atomic.Int32
@@ -304,7 +304,7 @@ func TestCreateVolumeTransportWaitBudgetExcludesCreateAndBootableUsesParentConte
 			case 3:
 				testcloud.JSON(w, 200, createVolumeContractBody("available"))
 			default:
-				t.Error("unexpected zero-budget phase", r.Method, r.URL)
+				t.Error("unexpected unlimited wait phase", r.Method, r.URL)
 				w.WriteHeader(500)
 			}
 		})

@@ -18,3 +18,5 @@ The following program references public APIs without authenticating or executing
 See `Example_install` in [example_docs_test.go](../example_docs_test.go), compiled by `go test`.
 
 Build an external module with `GOWORK=off go build ./...`. Module download/build success proves importability for that version; it does not establish authenticated cloud interoperability.
+
+`make consumer` copies the create-server example into a temporary module, disables workspace resolution and builds it against this checkout through a temporary module replacement. It never executes the client. To verify a published tag or commit without a replacement, set `SDK_VERSION` to the chosen revision when running `make consumer`. Only the latter checks module retrieval.

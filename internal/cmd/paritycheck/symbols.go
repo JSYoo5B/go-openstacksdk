@@ -15,12 +15,13 @@ import (
 )
 
 type symbolIndex struct {
-	api   map[string]bool
-	tests map[string]bool
+	api         map[string]bool
+	tests       map[string]bool
+	optionNames map[string]bool
 }
 
 func goSymbols(root string) (symbolIndex, error) {
-	index := symbolIndex{api: map[string]bool{}, tests: map[string]bool{}}
+	index := symbolIndex{api: map[string]bool{}, tests: map[string]bool{}, optionNames: map[string]bool{}}
 	module, err := os.ReadFile(filepath.Join(root, "go.mod"))
 	if err != nil {
 		return index, err
@@ -63,6 +64,16 @@ func goSymbols(root string) (symbolIndex, error) {
 		}
 		testFile := strings.HasSuffix(entry.Name(), "_test.go")
 		for _, decl := range file.Decls {
+			if !testFile && !internal && file.Name.Name != "main" {
+				if group, ok := decl.(*ast.GenDecl); ok && group.Tok == token.TYPE {
+					for _, spec := range group.Specs {
+						name := spec.(*ast.TypeSpec).Name.Name
+						if ast.IsExported(name) && strings.HasSuffix(name, "WaitOpts") {
+							index.optionNames[name] = true
+						}
+					}
+				}
+			}
 			fn, ok := decl.(*ast.FuncDecl)
 			if !ok {
 				continue
@@ -75,6 +86,9 @@ func goSymbols(root string) (symbolIndex, error) {
 			}
 			if !ast.IsExported(fn.Name.Name) || internal || file.Name.Name == "main" {
 				continue
+			}
+			if fn.Recv == nil && strings.HasPrefix(fn.Name.Name, "With") {
+				index.optionNames[fn.Name.Name] = true
 			}
 			name := pkg + "." + fn.Name.Name
 			if fn.Recv != nil {

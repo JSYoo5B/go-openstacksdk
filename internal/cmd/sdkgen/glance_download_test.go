@@ -43,7 +43,7 @@ func TestGlanceDownloadKeepsNativeStreamAndDocumentsWriterWorkflow(t *testing.T)
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, text := range []string{"image.Service.DownloadTo", "../download.md", "full200/no-data204", "ImageData.Download"} {
+	for _, text := range []string{"image.Service.DownloadTo", "../download.md", "accepted binary GET 200 or 204", "Checksum is nil for disabled/unavailable verification and binary 204", "ImageData.Download"} {
 		if !strings.Contains(string(docs), text) {
 			t.Fatalf("missing writer download contract documentation: %s", text)
 		}

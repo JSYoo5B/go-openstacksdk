@@ -1162,7 +1162,9 @@
       ],
       "id": "load_balancer/v2/quotas",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/loadbalancer/v2/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -1181,7 +1183,9 @@
       ],
       "id": "load_balancer/v2/get_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/loadbalancer/v2/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -1204,7 +1208,9 @@
       ],
       "id": "load_balancer/v2/update_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/loadbalancer/v2/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -1242,7 +1248,9 @@
       ],
       "id": "load_balancer/v2/delete_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/loadbalancer/v2/quotas"
+      ],
       "review": "pending"
     },
     {

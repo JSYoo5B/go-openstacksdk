@@ -6,6 +6,7 @@ import (
 	"os"
 	"path/filepath"
 	"reflect"
+	"regexp"
 	"strings"
 )
 
@@ -125,6 +126,20 @@ func writeAtomic(path string, data []byte) error {
 	return os.Rename(file.Name(), path)
 }
 
+// Only check explicit option calls and wait type selectors. Other prose may
+// describe upstream types or use abbreviated names for families of helpers.
+var optionReference = regexp.MustCompile(`\b(With[A-Z]\w*)\(|\b([A-Z]\w*WaitOpts)\.[A-Z]`)
+
+func (symbols symbolIndex) checkOptionReferences(text string) error {
+	for _, match := range optionReference.FindAllStringSubmatch(text, -1) {
+		name := match[1] + match[2]
+		if !symbols.optionNames[name] {
+			return fmt.Errorf("unknown SDK option reference %q in review text", name)
+		}
+	}
+	return nil
+}
+
 func validateReview(root string, catalog operationCatalog, symbols symbolIndex, review supportReview) error {
 	fingerprint, ok := catalog.Operations[review.ID]
 	if !ok {
@@ -163,7 +178,15 @@ func validateReview(root string, catalog operationCatalog, symbols symbolIndex, 
 			return err
 		}
 	}
+	for _, difference := range review.Differences {
+		if err := symbols.checkOptionReferences(difference); err != nil {
+			return err
+		}
+	}
 	for _, contract := range review.Contracts {
+		if err := symbols.checkOptionReferences(contract.Behavior); err != nil {
+			return err
+		}
 		if strings.TrimSpace(contract.Behavior) == "" || !nonempty(contract.Tests) {
 			return fmt.Errorf("each claimed contract requires a behavior and test evidence")
 		}

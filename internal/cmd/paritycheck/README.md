@@ -16,3 +16,5 @@ Supported/go_mapping decisions require public Go API references, behavior contra
 Validation rejects unknown fields, duplicate JSON keys/IDs, missing catalog operations, source drift, and missing APIs/tests/docs. It checks public Go declarations and test signatures through ASTs, but does not infer promoted methods or prove test semantics/execution. Internal packages cannot be cited as public SDK APIs.
 
 See [inventories](../../../api/README.md), [review JSON](../../../api/sdk_reviews.json), and [support definitions](../../../docs/sdk-support-ledger.md). Direct declarations are distinct from inherited, descriptor, Resource, session, and cache coverage.
+
+Contract and difference text also receives a name check for explicit `WithX(...)` calls and `XWaitOpts.Field` references. A public package must declare a corresponding option function or wait type. This check cannot distinguish equally named helpers in different packages, verify fields or arguments, or determine whether a description of defaults matches runtime behavior.

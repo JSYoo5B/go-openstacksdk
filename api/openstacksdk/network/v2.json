@@ -5279,7 +5279,9 @@
       ],
       "id": "network/v2/delete_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/network/v2/extensions/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -5304,7 +5306,9 @@
       ],
       "id": "network/v2/get_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/network/v2/extensions/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -5324,7 +5328,9 @@
       ],
       "id": "network/v2/get_quota_default",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/network/v2/extensions/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -5343,7 +5349,9 @@
       ],
       "id": "network/v2/quotas",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/network/v2/extensions/quotas"
+      ],
       "review": "pending"
     },
     {
@@ -5366,7 +5374,9 @@
       ],
       "id": "network/v2/update_quota",
       "kind": "proxy",
-      "candidates": [],
+      "candidates": [
+        "github.com/JSYoo5B/go-openstacksdk/network/v2/extensions/quotas"
+      ],
       "review": "pending"
     },
     {

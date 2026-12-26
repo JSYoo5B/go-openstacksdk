@@ -1,0 +1,553 @@
+{
+  "revision": "ef55d7d1666099f50bf1e1c40b59d7e7b72a51fe",
+  "classes": {
+    "Proxy": [
+      {
+        "name": "request",
+        "class": "Proxy",
+        "source": "openstack/proxy.py",
+        "line": 209,
+        "parameters": [
+          {
+            "name": "url",
+            "required": true
+          },
+          {
+            "name": "method",
+            "required": true
+          },
+          {
+            "name": "error_message",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "raise_exc",
+            "required": false,
+            "default": "False"
+          },
+          {
+            "name": "connect_retries",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "global_request_id",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "args",
+            "variadic": true
+          },
+          {
+            "name": "kwargs",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": []
+      },
+      {
+        "name": "should_skip_resource_cleanup",
+        "class": "Proxy",
+        "source": "openstack/proxy.py",
+        "line": 1068,
+        "parameters": [
+          {
+            "name": "resource",
+            "required": true
+          },
+          {
+            "name": "skip_resources",
+            "required": false,
+            "default": "None"
+          }
+        ],
+        "resources": []
+      }
+    ],
+    "Resource": [
+      {
+        "name": "keys",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 758,
+        "parameters": [],
+        "resources": []
+      },
+      {
+        "name": "items",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 769,
+        "parameters": [],
+        "resources": []
+      },
+      {
+        "name": "new",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1031,
+        "parameters": [
+          {
+            "name": "attrs",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": []
+      },
+      {
+        "name": "existing",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1048,
+        "parameters": [
+          {
+            "name": "connection",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "attrs",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": []
+      },
+      {
+        "name": "to_dict",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1112,
+        "parameters": [
+          {
+            "name": "body",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "headers",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "computed",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "ignore_none",
+            "required": false,
+            "default": "False"
+          },
+          {
+            "name": "original_names",
+            "required": false,
+            "default": "False"
+          },
+          {
+            "name": "_to_munch",
+            "required": false,
+            "default": "False"
+          }
+        ],
+        "resources": [
+          "openstack.fields.Body",
+          "openstack.fields.Computed",
+          "openstack.fields.Header",
+          "openstack.utils.Munch"
+        ]
+      },
+      {
+        "name": "create",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1519,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "prepend_key",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "resource_request_key",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "resource_response_key",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "params",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported",
+          "openstack.exceptions.ResourceFailure",
+          "openstack.types.UNSET",
+          "openstack.types.Unset"
+        ]
+      },
+      {
+        "name": "bulk_create",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1641,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "data",
+            "required": true
+          },
+          {
+            "name": "prepend_key",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "params",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported",
+          "openstack.exceptions.ResourceFailure",
+          "openstack.types.UNSET",
+          "openstack.types.Unset"
+        ]
+      },
+      {
+        "name": "fetch",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1778,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "requires_id",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "error_message",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "skip_cache",
+            "required": false,
+            "default": "False"
+          },
+          {
+            "name": "resource_response_key",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "params",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported"
+        ]
+      },
+      {
+        "name": "head",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1839,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported"
+        ]
+      },
+      {
+        "name": "requires_commit",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1875,
+        "parameters": [],
+        "resources": []
+      },
+      {
+        "name": "commit",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 1881,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "prepend_key",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "has_body",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "retry_on_conflict",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "attrs",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported"
+        ]
+      },
+      {
+        "name": "patch",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 2031,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "patch",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "prepend_key",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "has_body",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "retry_on_conflict",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported"
+        ]
+      },
+      {
+        "name": "delete",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 2094,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "error_message",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "params",
+            "required": false,
+            "default": "None"
+          }
+        ],
+        "resources": []
+      },
+      {
+        "name": "list",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 2155,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "paginated",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "allow_unknown_params",
+            "required": false,
+            "default": "False"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "headers",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "max_items",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "params",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.MethodNotSupported",
+          "openstack.exceptions.SDKException",
+          "openstack.fields.Body",
+          "openstack.fields.URI"
+        ]
+      },
+      {
+        "name": "find",
+        "class": "Resource",
+        "source": "openstack/resource.py",
+        "line": 2489,
+        "parameters": [
+          {
+            "name": "session",
+            "required": true
+          },
+          {
+            "name": "name_or_id",
+            "required": true
+          },
+          {
+            "name": "ignore_missing",
+            "required": false,
+            "default": "True"
+          },
+          {
+            "name": "list_base_path",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "microversion",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "all_projects",
+            "required": false,
+            "default": "None"
+          },
+          {
+            "name": "params",
+            "keyword_attributes": true
+          }
+        ],
+        "resources": [
+          "openstack.exceptions.BadRequestException",
+          "openstack.exceptions.ForbiddenException",
+          "openstack.exceptions.NotFoundException",
+          "openstack.warnings.RemovedInSDK60Warning"
+        ]
+      }
+    ]
+  }
+}

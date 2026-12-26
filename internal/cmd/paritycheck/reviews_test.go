@@ -145,6 +145,8 @@ func TestReviewRequiresExistingEvidenceAndHonestStatus(t *testing.T) {
 		{"test helper", "not a declared Test", func(r *supportReview) { r.Contracts[0].Tests = []string{"service/api_test.go:TestHelper"} }},
 		{"lowercase test", "not a declared Test", func(r *supportReview) { r.Contracts[0].Tests = []string{"service/api_test.go:Testlowercase"} }},
 		{"missing test", "not a declared Test", func(r *supportReview) { r.Contracts[0].Tests = []string{"service/api_test.go:TestMissing"} }},
+		{"stale option", "unknown SDK option", func(r *supportReview) { r.Contracts[0].Behavior = "Use WithRemoved(false)" }},
+		{"stale wait type", "unknown SDK option", func(r *supportReview) { r.Differences = []string{"Use RemovedWaitOpts.Interval"} }},
 		{"missing document", "missing evidence", func(r *supportReview) { r.Docs = []string{"service/missing.md"} }},
 		{"external document", "invalid local evidence", func(r *supportReview) { r.Docs = []string{"../README.md"} }},
 		{"no contracts", "requires Go APIs", func(r *supportReview) { r.Contracts = nil }},

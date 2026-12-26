@@ -49,5 +49,9 @@ func serviceDocs(root, readmePath, packageDir string) ([]byte, error) {
 		}
 		return nil
 	})
+	// Go doc comments wrap independently of the contract phrases.
+	for i, section := range text {
+		text[i] = strings.Join(strings.Fields(section), " ")
+	}
 	return []byte(strings.Join(text, "\n")), err
 }

@@ -6,6 +6,10 @@ Use Gophercloud v2.15.0's blockstorage/v3 API through one authenticated service 
 
 Service access: `conn.BlockStorageV3(ctx)` (openstacksdk: `conn.block_storage`).
 
+Selected stateful resources provide `WaitForState(ctx, ref, target, options...)` and `WaitForDelete(ctx, ref, options...)`. State waits use the service's exact ERROR/error failure defaults and no SDK timeout; deletion observation defaults to 120 seconds, with a 2-second interval. Compute Server `WaitForServer` defaults to ACTIVE and 120 seconds; Cinder Volume/Snapshot `WaitForAvailable` defaults to available. Caller `resource.With...` options apply last. Common `WaitFor/WaitForDeletion` retain their 5-minute default; native `WaitForStatus` has a separate contract. See [wait policies](../../docs/service-waits.md).
+
+`Volumes.MetadataIn(ctx, ref)` and `Snapshots.MetadataIn(ctx, ref)` resolve an ID or name once and expose the same Get, Merge, Replace, and DeleteKeys operations. Use Merge for a POST merge and Replace for a PUT full replacement. Nil/empty maps still send an explicit metadata object. Nil DeleteKeys deletes all keys, an empty slice makes no requests, and other slices delete in input order and return results before failure. Results contain actual metadata, raw bodies, headers, and success codes without a Resource cache. [Shared metadata](../metadata/README.md), [Volumes](volumes/README.md), and [Snapshots](snapshots/README.md) describe Python mappings, ETags, options, and partial success. Backup metadata child routes are outside this contract.
+
 Package docs describe the service and its resources (`go doc ./blockstorage/v3/...`). [Wait policies](../../docs/service-waits.md), [identity finding](../../docs/finding-identities.md), [shared metadata](../metadata/README.md), [project quotas](quotasets/README.md), [limits](limits/README.md) and [noauth clients](../noauth/README.md) cover shared behavior.
 
 ## Go usage

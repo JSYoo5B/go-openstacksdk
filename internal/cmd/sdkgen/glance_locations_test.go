@@ -36,7 +36,7 @@ func TestGlanceLocationsPreserveNativeImagePatchAndDocumentDedicatedEndpoints(t 
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, text := range []string{"image.Service.AddImageLocation", "GetImageLocations", "../locations.md", "actual202 acknowledgement", "empty validation_data defaults", "finite array", "Native location-set PATCH"} {
+	for _, text := range []string{"image.Service.AddImageLocation", "GetImageLocations", "../locations.md", "actual202 acknowledgement", "validation data sends an empty validation_data object", "finite array", "Native location-set PATCH"} {
 		if !strings.Contains(string(docs), text) {
 			t.Fatalf("missing dedicated location policy: %s", text)
 		}

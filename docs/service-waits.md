@@ -13,7 +13,9 @@ Python openstacksdk mappings, contracts and differences for these operations are
 - `WithFailureStates` replaces the failure statuses, and `WithStatusAttribute` selects another string field as the status;
 - `WithProgressCallback` runs a `func(int) error` after each nonterminal poll, and a returned error stops the wait; `WithProgress` sends the same value on a caller-owned channel, blocking until it is received or the context ends, never closing it and sending nothing after the wait returns. With both set, the callback runs first and an error suppresses that step's send.
 
-Later options override earlier ones.
+Use `resource.WithUnlimitedWait()` to remove the SDK deadline. The caller context still applies. Both `resource.WithTimeout` and `resource.WithPollInterval` require a positive duration. Invalid options fail validation even if a later option would override them. Among valid options for the same control, the last wins, including when combining a poll interval and a wait strategy.
+
+Volume creation, attachment, detachment, deletion and snapshot and backup mutations default to unlimited waiting when enabled. They validate wait controls even with waiting disabled. Image creation with `WithCreateImportWait()` defaults to five minutes. Swift object status waits default to unlimited and object deletion waits to 120 seconds. These waits use two-second polls by default.
 
 **Service waits.** Service packages add Python-style helpers with their own defaults: state waits such as `WaitForState` fail on the exact `ERROR` or `error` status and have no SDK timeout, deletion waits such as `WaitForDelete` stop after 120 seconds, and both poll every two seconds. Compute `WaitForServer` waits for `ACTIVE` for up to 120 seconds; Cinder `WaitForAvailable` waits for `available`. Caller options apply after these defaults.
 
