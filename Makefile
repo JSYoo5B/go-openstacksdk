@@ -1,13 +1,14 @@
-.PHONY: test vet fmt check generate parity progress progress-check smoke license-check consumer
+.PHONY: test vet fmt check check-common generate parity progress progress-check smoke license-check consumer
 
 generate:
 	sh internal/cmd/sdkgen/generate.sh
 
 # Pinned-source tests repeatedly parse upstream declarations under -race.
 TEST_TIMEOUT ?= $(if $(strip $(OPENSTACKSDK_SOURCE) $(GOPHERCLOUD_METADATA)),5m,60s)
+CHECK_PACKAGES = ./...
 
 test:
-	go test -race -timeout $(TEST_TIMEOUT) ./...
+	go test -race -timeout $(TEST_TIMEOUT) $(CHECK_PACKAGES)
 
 smoke:
 	python3 internal/cmd/parity/smoke.py
@@ -16,7 +17,7 @@ consumer:
 	sh internal/cmd/parity/consumer.sh
 
 vet:
-	go vet ./...
+	go vet $(CHECK_PACKAGES)
 
 fmt:
 	gofmt -w .
@@ -33,5 +34,7 @@ progress-check:
 license-check:
 	python3 internal/cmd/licensing/check.py
 
-check: license-check vet test parity progress-check
-	test -z "$$(gofmt -l .)"
+check: vet test check-common
+
+check-common: license-check parity progress-check
+	unformatted=$$(gofmt -l .) && test -z "$$unformatted"

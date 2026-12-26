@@ -34,7 +34,9 @@ Development checks run locally with HTTP fixtures. Live integration requires an 
 
 ## CI and independent builds
 
-The SDK checks workflow builds all packages, compiles the external client and runs the HTTP smoke suite on Go 1.25.x and 1.27.2 with automatic toolchain upgrades disabled. The reference job also runs `make check`, compiles the tagged acceptance test without running it, and checks regenerated files. Both jobs reject tracked changes and untracked non-ignored files.
+The SDK checks workflow builds all packages, compiles the external client and runs the HTTP smoke suite on Go 1.25.x and 1.27.2 with automatic toolchain upgrades disabled. A separate Go 1.27.2 reference job runs the shared license, support-reference, generated progress and formatting checks once. It also compiles the tagged acceptance test without contacting a cloud and verifies regeneration against the pinned sources. Every job rejects tracked changes and untracked non-ignored files.
+
+Separate Go 1.27.2 runners split vet and race testing by product. CI discovers the vet packages with `go list ./...` and the race packages with `go list -race ./...`. In each list, the root package and packages under `common`, `examples`, `utils`, `request`, `resource` and `projectcleanup` run together. CI automatically groups all other packages by top-level directory. Locally, `make check` still runs the shared checks, vet and race tests across the whole module.
 
 To reproduce the source-backed step in a clean checkout with Python 3.14 as `python3` and Go 1.27.2 on the path, run the following commands. The script fetches or uses the pinned checkout, prepares compiled metadata, runs generator tests with both inputs, then rewrites the Python inventory and SDK bindings. The final checks detect differences from the checkout.
 
